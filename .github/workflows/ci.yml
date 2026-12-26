@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install sidecar dependencies
+        run: npm --prefix app install
+      - name: Public-release audit and syntax
+        run: bash app/tests/open-source-release.sh
+      - name: Pure unit tests
+        run: |
+          node app/tests/geo-visibility.mjs
+          node app/tests/geo-grounding.mjs
+          node app/tests/pick-ui-static.mjs
+          node app/tests/quote-ui-static.mjs
+          node app/tests/quote-fields.mjs
+      - name: Shell variable lint
+        run: bash app/tests/sh-var-lint.sh

@@ -1,0 +1,19 @@
+{
+  "name": "petinos",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first pet-trade operating system (open-core community edition)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "install:app": "npm --prefix app install",
+    "migrate": "node --env-file=.env app/migrate.mjs",
+    "start": "node --env-file=.env app/server.mjs",
+    "dev": "npm run install:app && npm run migrate && npm start",
+    "test": "bash app/tests/open-source-release.sh && node app/tests/geo-visibility.mjs && node app/tests/geo-grounding.mjs",
+    "audit": "node scripts/open-source-audit.mjs",
+    "desktop": "npm --prefix electron install && npm --prefix electron start"
+  }
+}
