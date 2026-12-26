@@ -1,0 +1,7 @@
+app/node_modules
+app/screenshots
+app/reports
+app/tests
+.git
+data-pipeline
+screenshots

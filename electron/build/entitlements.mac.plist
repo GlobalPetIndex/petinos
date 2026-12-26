@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Hardened-runtime entitlements for PetInOS (Electron 44).
+
+  Electron runs V8, so the JIT exceptions are not optional: without
+  allow-jit the renderer dies at launch with a signature violation, and
+  without allow-unsigned-executable-memory V8's WASM/asm.js paths fail.
+  disable-library-validation is required because the app loads the
+  Squirrel / Mantle / ReactiveObjC frameworks shipped inside the bundle
+  rather than ones signed by the same team.
+
+  Keep this file in sync with entitlements.mac.inherit.plist — the Helper
+  apps are signed with the inherit variant, and a mismatch shows up only
+  at notarisation time, as "The executable does not have the hardened
+  runtime enabled".
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.allow-dyld-environment-variables</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+    <key>com.apple.security.network.client</key>
+    <true/>
+</dict>
+</plist>

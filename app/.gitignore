@@ -1,0 +1,4 @@
+node_modules/
+.npm-cache/
+api.log
+api.pid

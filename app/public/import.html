@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+<link rel="icon" type="image/png" sizes="128x128" href="/petin-icon-128.png?v=2" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+<title>PetIn.AI · 客户资源库导入 — The Operating System for the Global Pet Trade</title>
+<style>
+:root{--cream:#fdfaf4;--surface:#fff;--ink:#1a2118;--muted:#6b7568;--faint:#9aa396;--line:#e4e6dd;--line2:#eef0e8;
+  --green:#245c3f;--green-deep:#163d2a;--lime:#eaf4da;--amber:#a9701f;--red:#b0452c;--blue:#25607a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 90px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.brand img{height:36px;width:auto}.brand b{font-size:15px;letter-spacing:-.01em;display:block}
+.brand span{display:block;font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+.brand a{margin-left:auto;font-size:12px;color:var(--green);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:8px;background:#fff}
+h1{font-size:23px;margin:0 0 5px;letter-spacing:-.025em}
+p{margin:0;line-height:1.65;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+.steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--faint);padding:6px 11px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.step i{width:17px;height:17px;border-radius:50%;background:var(--line2);color:var(--faint);font-style:normal;font-size:10px;display:grid;place-items:center;font-weight:700}
+.step.on{color:var(--green-deep);border-color:var(--green);background:var(--lime)}
+.step.on i{background:var(--green);color:#fff}
+.step.done i{background:var(--green);color:#fff}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:34px 20px;text-align:center;background:#fcfdf9;transition:.15s;cursor:pointer}
+.drop:hover,.drop.hot{border-color:var(--green);background:var(--lime)}
+.drop b{display:block;font-size:14px;margin-bottom:5px}
+.drop small{color:var(--faint);font-size:11.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:8px 14px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--green);color:#fff;font-weight:600}
+.btn{border:0;border-radius:9px;padding:10px 16px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;background:var(--green);color:#fff}
+.btn:hover{background:var(--green-deep)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--cream);border-radius:10px;padding:11px 13px}
+.stat label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:4px}
+.stat b{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums}
+.stat.good b{color:var(--green)}.stat.warn b{color:var(--amber)}.stat.bad b{color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th,td{padding:8px;border-bottom:1px solid var(--line2);text-align:left;font-size:12px;vertical-align:top}
+th{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);background:#fcfdf9;position:sticky;top:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;color:var(--faint)}
+.pill{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600}
+.pill.ready{background:var(--lime);color:var(--green)}
+.pill.duplicate{background:#fdf1de;color:var(--amber)}
+.pill.invalid{background:#fbe9e4;color:var(--red)}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:9px}
+.map-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:#fff}
+.map-item.off{opacity:.5}
+.map-item label{flex:0 0 92px;font-size:12px;font-weight:600}
+.map-item select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:7px;padding:6px 7px;font:inherit;font-size:12px;background:#fff;color:var(--ink)}
+.dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.dot.header{background:var(--green)}.dot.values{background:var(--blue)}.dot.model{background:var(--amber)}.dot.manual{background:var(--faint)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--faint);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:5px}
+.note{font-size:11.5px;color:var(--muted);background:var(--cream);border-radius:9px;padding:9px 11px;margin-top:10px;line-height:1.6}
+.note.warn{background:#fdf6e9;color:#7a5416}
+.note.err{background:#fbe9e4;color:#8a3320}
+.hide{display:none!important}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.muted{color:var(--faint);font-size:11.5px}
+code{background:var(--cream);padding:1px 5px;border-radius:4px;font-size:11px}
+@media(max-width:640px){.map-item label{flex-basis:78px}.wrap{padding:18px 12px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="/petin-mark-96.png" alt="PetIn.AI">
+    <div><b>PetIn.AI</b><span>Customer resource import</span></div>
+    <a href="/">返回工作台</a>
+  </div>
+
+  <h1>导入客户资源库</h1>
+  <p>支持 Excel（.xlsx）与 CSV。列名不必和系统一致——先识别列，再让确认，最后才入库。</p>
+
+  <div class="steps" id="steps">
+    <div class="step on" data-s="1"><i>1</i>上传文件</div>
+    <div class="step" data-s="2"><i>2</i>确认列对应</div>
+    <div class="step" data-s="3"><i>3</i>预览与提交</div>
+    <div class="step" data-s="4"><i>4</i>完成</div>
+  </div>
+
+  <!-- step 1 -->
+  <section class="card" id="p1">
+    <div class="drop" id="drop">
+      <b>把文件拖到这里，或点击选择</b>
+      <small>.xlsx / .csv，单次上限 20,000 行、24MB</small>
+      <input type="file" id="file" accept=".xlsx,.csv,text/csv" class="hide">
+    </div>
+    <div class="row" style="margin-top:14px">
+      <span class="muted">这批数据是：</span>
+      <div class="seg" id="kind">
+        <button data-k="customer" class="on">客户</button>
+        <button data-k="supplier">供应商</button>
+        <button data-k="both">既是客户也是供应商</button>
+        <button data-k="prospect">潜在客户</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="muted" style="display:flex;align-items:center;gap:6px">
+        <input type="checkbox" id="useModel" checked> 用 AI 辅助识别列名（本地模型离线可用；识别不出的列才调用）
+      </label>
+    </div>
+    <div class="note" id="uploadNote">第一遍只解析并暂存，不会写入客户档案。确认之后才入库，可以随时放弃。</div>
+  </section>
+
+  <!-- step 2 -->
+  <section class="card hide" id="p2">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px">
+      <div><h2 style="font-size:15px;margin:0 0 3px">确认列对应关系</h2>
+        <p class="muted" id="mapHint"></p></div>
+      <button class="btn ghost" id="reparse">重新识别</button>
+    </div>
+    <div class="map-grid" id="mapGrid"></div>
+    <div class="legend">
+      <span><i class="dot header"></i>按列名识别</span>
+      <span><i class="dot values"></i>按内容识别</span>
+      <span><i class="dot model"></i>AI 识别</span>
+      <span><i class="dot manual"></i>手动指定</span>
+    </div>
+    <div id="mapNotes"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="toPreview">下一步：预览</button>
+      <button class="btn ghost" id="restart1">重新选择文件</button>
+    </div>
+  </section>
+
+  <!-- step 3 -->
+  <section class="card hide" id="p3">
+    <div class="row" style="justify-content:space-between">
+      <div><h2 style="font-size:15px;margin:0 0 3px">预览</h2>
+        <p class="muted" id="previewHint"></p></div>
+      <button class="btn ghost" id="back2">上一步</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="issues"></div>
+    <div class="scroll"><table id="rows"><thead><tr>
+      <th style="width:46px">行</th><th style="width:78px">状态</th><th>公司</th><th style="width:96px">国家</th>
+      <th style="width:110px">城市</th><th style="width:150px">域名</th><th style="width:56px" class="num">质量</th><th>提示</th>
+    </tr></thead><tbody></tbody></table></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" id="doCommit">确认导入</button>
+      <button class="btn ghost" id="doDiscard">放弃这批</button>
+      <span class="muted" id="commitHint"></span>
+    </div>
+  </section>
+
+  <!-- step 4 -->
+  <section class="card hide" id="p4">
+    <h2 style="font-size:16px;margin:0 0 8px">导入完成</h2>
+    <div class="stats" id="doneStats"></div>
+    <div id="doneIssues"></div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="/" style="text-decoration:none;display:inline-block">回到工作台</a>
+      <button class="btn ghost" id="again">再导一份</button>
+    </div>
+  </section>
+
+  <div class="card hide" id="errCard"><div class="note err" id="errMsg"></div></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var state = { kind: 'customer', file: null, batchId: null, preview: null, mapping: {}, headers: [] };
+  var FIELDS_ORDER = ['name','name_en','name_local','country','province','city','address','website','email','phone',
+    'contact_name','contact_title','categories','business_type','description','description_en','founded_year',
+    'founder','employee_count','annual_revenue','certifications','brand','logo_url','customer_refs',
+    'export_countries','source_url','note'];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  function setStep(n) {
+    $$('#steps .step').forEach(function (s) {
+      var k = Number(s.getAttribute('data-s'));
+      s.className = 'step' + (k === n ? ' on' : '') + (k < n ? ' done' : '');
+    });
+    ['p1','p2','p3','p4'].forEach(function (id, i) { $('#' + id).classList.toggle('hide', i + 1 !== n); });
+  }
+  function fail(msg) {
+    $('#errCard').classList.remove('hide');
+    $('#errMsg').textContent = msg;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function clearErr() { $('#errCard').classList.add('hide'); }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.credentials = 'same-origin';
+    opts.headers = Object.assign({ 'content-type': 'application/json' }, opts.headers || {});
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) {
+          var e = new Error(j.error || ('HTTP ' + r.status));
+          e.status = r.status; e.payload = j;
+          throw e;
+        }
+        return j;
+      });
+    });
+  }
+
+  // ---- 登录态：导入会写库，必须确认已登录 --------------------------------
+  api('/api/auth/me').catch(function (e) {
+    if (e.status === 401 || e.status === 403) { location.href = '/?next=' + encodeURIComponent(location.pathname); }
+  });
+
+  // ---- step 1 -----------------------------------------------------------
+  var drop = $('#drop'), fileInput = $('#file');
+  drop.addEventListener('click', function () { fileInput.click(); });
+  ['dragenter','dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('hot'); });
+  });
+  ['dragleave','drop'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('hot'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+  fileInput.addEventListener('change', function () { if (fileInput.files[0]) handleFile(fileInput.files[0]); });
+
+  $$('#kind button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $$('#kind button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      state.kind = b.getAttribute('data-k');
+    });
+  });
+
+  function handleFile(f) {
+    clearErr();
+    if (f.size > 24 * 1024 * 1024) { fail('文件 ' + (f.size / 1048576).toFixed(1) + 'MB 超过 24MB 上限，请拆分后再导。'); return; }
+    state.file = f;
+    $('#uploadNote').textContent = '正在解析 ' + f.name + '（' + (f.size / 1024).toFixed(0) + ' KB）…';
+    var reader = new FileReader();
+    reader.onload = function () {
+      var dataUrl = String(reader.result || '');
+      var b64 = dataUrl.indexOf(',') >= 0 ? dataUrl.slice(dataUrl.indexOf(',') + 1) : dataUrl;
+      api('/api/import/preview', {
+        method: 'POST',
+        body: JSON.stringify({
+          filename: f.name, data: b64, kind: state.kind,
+          useModel: $('#useModel').checked
+        })
+      }).then(function (res) {
+        state.preview = res;
+        state.batchId = res.batchId;
+        state.headers = res.headers;
+        state.mapping = Object.assign({}, res.mapping);
+        renderMapping();
+        setStep(2);
+      }).catch(function (e) {
+        $('#uploadNote').textContent = '第一遍只解析并暂存，不会写入客户档案。';
+        if (e.status === 422) {
+          fail('没认出「公司名称」是哪一列。请点「下一步」手动指定，或换一份表头更清楚的文件。');
+        } else fail('解析失败：' + e.message);
+      });
+    };
+    reader.onerror = function () { fail('读取文件失败'); };
+    reader.readAsDataURL(f);
+  }
+
+  // ---- step 2 -----------------------------------------------------------
+  function renderMapping() {
+    var pv = state.preview;
+    $('#mapHint').textContent = pv.filename + ' · ' + pv.headers.length + ' 列 · ' + pv.stats.total + ' 行' +
+      (pv.sheet ? ' · 工作表「' + pv.sheet + '」' : '');
+    var grid = $('#mapGrid');
+    grid.innerHTML = '';
+    FIELDS_ORDER.forEach(function (f) {
+      var label = (pv.labels && pv.labels[f]) || f;
+      var idx = state.mapping[f];
+      var item = el('div', 'map-item' + (idx == null ? ' off' : ''));
+      var dot = el('i', 'dot ' + (pv.mappingSource[f] || 'manual'));
+      item.appendChild(dot);
+      item.appendChild(el('label', null, label));
+      var sel = document.createElement('select');
+      sel.setAttribute('data-field', f);
+      var o0 = document.createElement('option');
+      o0.value = ''; o0.textContent = '（不使用）';
+      sel.appendChild(o0);
+      pv.headers.forEach(function (h, i) {
+        var o = document.createElement('option');
+        o.value = String(i); o.textContent = h;
+        if (idx === i) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        var v = sel.value === '' ? null : Number(sel.value);
+        if (v == null) delete state.mapping[f]; else state.mapping[f] = v;
+        item.classList.toggle('off', v == null);
+        dot.className = 'dot manual';
+        scheduleRemap();
+      });
+      item.appendChild(sel);
+      grid.appendChild(item);
+    });
+
+    var notes = [];
+    if (pv.model && pv.model.used) notes.push('本次列识别调用了模型' + (pv.model.notes ? '：' + pv.model.notes : ''));
+    if (pv.model && pv.model.error) notes.push('模型不可用，已退回规则识别（' + pv.model.error + '）');
+    if (pv.model && pv.model.rejected && pv.model.rejected.length) notes.push('模型给出的无效映射已忽略：' + pv.model.rejected.join('、'));
+    if (pv.unmappedHeaders && pv.unmappedHeaders.length) notes.push('未使用的列：' + pv.unmappedHeaders.join('、'));
+    if (pv.warnings && pv.warnings.length) notes.push('文件提示：' + pv.warnings.join('；'));
+    $('#mapNotes').innerHTML = notes.length ? '<div class="note">' + esc(notes.join('\n')) + '</div>' : '';
+  }
+
+  var remapTimer = null;
+  function scheduleRemap() {
+    clearTimeout(remapTimer);
+    remapTimer = setTimeout(function () {
+      if (!state.batchId) return;
+      api('/api/import/batches/' + encodeURIComponent(state.batchId) + '/remap', {
+        method: 'POST', body: JSON.stringify({ mapping: state.mapping })
+      }).then(function (res) {
+        state.preview.stats = res.stats;
+        state.preview.rows = res.rows;
+        state.preview.mappingSource = res.mappingSource;
+        $('#previewHint') && 0;
+      }).catch(function (e) { fail('应用列对应关系失败：' + e.message); });
+    }, 320);
+  }
+
+  $('#restart1').addEventListener('click', function () { state.batchId = null; setStep(1); clearErr(); });
+  $('#reparse').addEventListener('click', function () { if (state.file) handleFile(state.file); });
+
+  $('#toPreview').addEventListener('click', function () {
+    clearErr();
+    if (state.mapping.name == null) { fail('至少要指定「公司名称」对应的列。'); return; }
+    api('/api/import/batches/' + encodeURIComponent(state.batchId) + '/remap', {
+      method: 'POST', body: JSON.stringify({ mapping: state.mapping })
+    }).then(function (res) {
+      state.preview.stats = res.stats;
+      state.preview.rows = res.rows;
+      renderPreview();
+      setStep(3);
+    }).catch(function (e) { fail('应用列对应关系失败：' + e.message); });
+  });
+
+  // ---- step 3 -----------------------------------------------------------
+  function renderPreview() {
+    var pv = state.preview, s = pv.stats;
+    $('#previewHint').textContent = pv.filename + ' · 共 ' + s.total + ' 行';
+    var stats = $('#stats');
+    stats.innerHTML = '';
+    function stat(cls, label, n) {
+      var d = el('div', 'stat ' + cls);
+      d.appendChild(el('label', null, label));
+      d.appendChild(el('b', null, String(n)));
+      stats.appendChild(d);
+    }
+    stat('good', '可导入', s.ready);
+    stat('warn', '重复（默认跳过）', s.duplicate);
+    stat('bad', '无效', s.invalid);
+    var body = $('#rows tbody');
+    body.innerHTML = '';
+    (pv.rows || []).forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.appendChild(el('td', 'num', String(r.rowNo)));
+      var td = document.createElement('td');
+      td.appendChild(el('span', 'pill ' + r.status, r.status === 'ready' ? '可导入' : r.status === 'duplicate' ? '重复' : '无效'));
+      tr.appendChild(td);
+      tr.appendChild(el('td', null, r.name || '—'));
+      tr.appendChild(el('td', null, r.country ? r.country + (r.country_code ? ' · ' + r.country_code : '') : '—'));
+      tr.appendChild(el('td', null, r.city || '—'));
+      tr.appendChild(el('td', null, r.domain || '—'));
+      tr.appendChild(el('td', 'num', r.quality_score == null ? '—' : String(r.quality_score)));
+      tr.appendChild(el('td', null, (r.issues || []).join('；')));
+      body.appendChild(tr);
+    });
+    var more = '';
+    if ((pv.rows || []).length < s.total) more = '表格只显示前 ' + pv.rows.length + ' 行，提交时会处理全部 ' + s.total + ' 行。';
+    $('#issues').innerHTML = more ? '<div class="note">' + esc(more) + '</div>' : '';
+    $('#doCommit').textContent = '确认导入 ' + s.ready + ' 条';
+    $('#doCommit').disabled = s.ready === 0;
+    $('#commitHint').textContent = s.duplicate ? '重复的 ' + s.duplicate + ' 条不会重复建档。' : '';
+  }
+
+  $('#back2').addEventListener('click', function () { setStep(2); });
+  $('#doCommit').addEventListener('click', function () {
+    clearErr();
+    var btn = $('#doCommit');
+    btn.disabled = true; btn.textContent = '提交中…';
+    api('/api/import/batches/' + encodeURIComponent(state.batchId) + '/commit', { method: 'POST', body: '{}' })
+      .then(function (res) {
+        var ds = $('#doneStats');
+        ds.innerHTML = '';
+        function stat(cls, label, n) {
+          var d = el('div', 'stat ' + cls);
+          d.appendChild(el('label', null, label)); d.appendChild(el('b', null, String(n)));
+          ds.appendChild(d);
+        }
+        stat('good', '已写入客户档案', res.inserted);
+        stat('warn', '域名已存在，跳过', res.merged);
+        stat('bad', '其他原因跳过', res.skipped);
+        $('#doneIssues').innerHTML = (res.errors && res.errors.length)
+          ? '<div class="note warn">' + esc(res.errors.join('\n')) + '</div>' : '';
+        setStep(4);
+      })
+      .catch(function (e) {
+        btn.disabled = false; btn.textContent = '确认导入';
+        fail('提交失败：' + e.message);
+      });
+  });
+  $('#doDiscard').addEventListener('click', function () {
+    if (!confirm('放弃这批导入？已解析的暂存行会被删除，客户档案不受影响。')) return;
+    api('/api/import/batches/' + encodeURIComponent(state.batchId), { method: 'DELETE' })
+      .then(function () { state.batchId = null; state.preview = null; setStep(1); clearErr(); $('#uploadNote').textContent = '第一遍只解析并暂存，不会写入客户档案。'; })
+      .catch(function (e) { fail('放弃失败：' + e.message); });
+  });
+
+  $('#again').addEventListener('click', function () {
+    state.batchId = null; state.preview = null; state.file = null; state.mapping = {};
+    fileInput.value = '';
+    setStep(1); clearErr();
+  });
+
+  setStep(1);
+})();
+</script>
+</body>
+</html>

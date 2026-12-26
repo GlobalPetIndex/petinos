@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "updated": "2026-11-06",
+  "source": "从 pet-content-pipeline/config（brands/voice）+ petinos/docs/STYLE-MIGRATION.md + 品牌资产 README 首次吸收。后续由 design Agent 通过 design_brain_save 沉淀进化（走审批）。",
+  "design_tokens": {
+    "petin_platform": {
+      "palette": { "ink": "#101828", "cobalt": "#2E5BFF", "lime": "#D9F45B", "bone": "#F4F1E8", "mist": "#E7EBF1" },
+      "notes": "Cobalt 主操作/链接/品牌动作层；Signal Lime 唯一高亮（库存/状态）；Bone 画布留白；Mist 表格/输入框"
+    },
+    "petin_wholesale": {
+      "palette": { "spruce": "#0E3B38", "ochre": "#F0A83C", "oat": "#F7F1E6", "mint": "#CFE3D8" },
+      "notes": "Spruce 结构/文字/深色底；Ochre 单点强调（爪垫/胶带）；Oat 页面/包装留白"
+    },
+    "petinos": {
+      "palette": { "ink": "#1a2118", "ink2": "#2f3a30", "muted": "#6b7568", "line": "#e4e6dd", "cream": "#fdfaf4", "sand": "#f5eee3", "green": "#245c3f", "green_deep": "#163d2a", "green_soft": "#3d7a55" },
+      "notes": "白底/奶油底/深绿主色；白色 sidebar；卡片/紧凑表格/右侧抽屉"
+    }
+  },
+  "brands": {
+    "globalpetindex": {
+      "positioning": "行业数据与情报层（B2B sourcing，111,020 公司 / 15 类 / 185 国）",
+      "tone": "数据/媒体风：可信、可引用、methodology 透明、先给带日期的数字",
+      "selling_points": [
+        "111,020 indexed companies",
+        "15 business types / 185 countries",
+        "210 market-intel reports",
+        "rankings & leaderboards（Global Pet Brands 2026 top 100 等）",
+        "freemium 会员阶梯（Business/Professional/Enterprise）"
+      ],
+      "title_patterns": [
+        "Global Pet Brands 2026 top 100",
+        "Top US Pet Brands / Top European Pet Brands / Top China Manufacturers",
+        "Market Intel: <topic>"
+      ]
+    },
+    "justforpetstore": {
+      "positioning": "B2B 批发 marketplace",
+      "tone": "运营总监口吻：先给带日期的数字→摊开算式让人验算→明说取舍→每篇只给一个可执行动作；不对 C 端说「毛孩子」、不写「立即购买」",
+      "selling_points": [
+        "KIT 毛利 2.032x / 50.8%（货架毛利非净利，按公开价计算）",
+        "海运 24–36 天 / 空运 11–15 天 / 采购约 6 天（DDP 全包）",
+        "$600 混 cart 门槛（非单 SKU MOQ）",
+        "7.0 turns / 52 天库存基准",
+        "Amazon 占美国宠物销售 21.4%（一年涨 1.9 个百分点，可打的缺口）"
+      ],
+      "title_patterns": [
+        "Amazon took 21.4% of US pet sales and gained 1.9 points in a year…",
+        "Your $10,000 of slow stock costs $2,000–3,000 a year to hold…",
+        "Seven turns is 52 days of cash on a shelf…"
+      ]
+    },
+    "podpaws": {
+      "positioning": "DTC 定制宠物纪念品牌",
+      "tone": "同理心、克制：不写「立即购买」、不用「毛孩子」、不做倒计时/首单折扣促销",
+      "selling_points": [
+        "Same Price, Every Day（无倒计时、无首单折扣）",
+        "$39–$1,699 / 16 款设计",
+        "22–35 天履约（生产 7–10 工作日 + 运输）",
+        "30 天破损/瑕疵免费重做（仅重做）",
+        "全球统一运费 $60（含追踪与保险）",
+        "相似度优先：核心焦虑是「做得不像他」"
+      ],
+      "title_patterns": []
+    }
+  },
+  "title_rules": [
+    "全球数据/榜单类：Global Pet Brands <year> top <N>",
+    "B2B 批发类：带日期的数字钩子 + 可验算的算式 + 明说取舍",
+    "DTC 品牌类：克制，不用感叹号，不写「立即购买」"
+  ],
+  "selling_point_rules": [
+    "卖点必须有出处（站内页面/公开价/客服工单），无出处标 [待确认]",
+    "数字必须带口径（货架毛利 vs 净利、按公开价计算）",
+    "不同品牌卖点不混用（PODPAWS 的 Same Price 不用于 JustForPetStore）"
+  ]
+}

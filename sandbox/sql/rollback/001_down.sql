@@ -1,0 +1,3 @@
+DROP SCHEMA IF EXISTS petin_core CASCADE;
+DROP ROLE IF EXISTS petinos_app;
+DROP ROLE IF EXISTS petin_ro;

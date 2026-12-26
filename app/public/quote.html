@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="128x128" href="/petin-icon-128.png?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+<title>PetIn.AI · 报价与选品 — The Operating System for the Global Pet Trade</title>
+<style>
+:root{--cream:#fdfaf4;--surface:#fff;--ink:#1a2118;--muted:#6b7568;--faint:#9aa396;--line:#e4e6dd;--line2:#eef0e8;
+  --green:#245c3f;--green-deep:#163d2a;--lime:#eaf4da;--amber:#a9701f;--red:#b0452c;--blue:#25607a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 90px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.brand img{height:38px;width:auto}.brand b{font-size:15px;letter-spacing:-.01em}
+.brand span{display:block;font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:23px;margin:0 0 4px;letter-spacing:-.025em}
+h2{font-size:14px;margin:0}
+p{margin:0;line-height:1.65;color:var(--muted)}
+.hint{font-size:11px;color:var(--faint)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.meta>div{background:var(--cream);border-radius:9px;padding:8px 10px}
+.meta label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:3px}
+.meta b{font-size:12px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line2);text-align:left;font-size:12px;vertical-align:middle}
+th{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);background:#fcfdf9}
+td.num,th.num{text-align:right}
+.pname{font-weight:600}.psku{font-size:10px;color:var(--faint);margin-top:2px}
+/* 数量步进器 */
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.qty button{width:26px;height:28px;border:0;background:#f7f9f3;color:var(--green-deep);font-size:14px;font-weight:600;cursor:pointer;line-height:1}
+.qty button:hover{background:var(--lime)}
+/* flex:0 0 62px 是必须的：下面第 58 行的 input[type=text]{width:100%} 与
+   .qty input{width:62px} 特异性相同但声明在后，会把数量框拉成 100%，
+   手机上被撑到 161px，加减号被推到两端。 */
+.qty input{flex:0 0 62px;width:62px;height:28px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:right;padding:0 6px;font:inherit;font-size:12px;font-variant-numeric:tabular-nums;background:#fff}
+.qty input:focus{outline:2px solid var(--brand, #245c3f);outline-offset:-2px}
+.qty.low input{background:#fdf3ef;color:var(--red)}
+.moq{font-size:9.5px;color:var(--faint);margin-top:3px}
+.moq.bad{color:var(--red);font-weight:600}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.sum .to{text-align:right}
+.sum .to small{display:block;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.sum .to b{font-size:22px;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.delta{font-size:11px;margin-top:3px}
+.delta.up{color:var(--red)}.delta.down{color:var(--green)}
+button{font:inherit;cursor:pointer}
+.btn{border-radius:9px;padding:9px 15px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+.btn.primary:hover{background:var(--green)}
+.btn.small{padding:6px 11px;font-size:11px}
+.btn:disabled{opacity:.45;cursor:default}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input[type=text],input[type=email],textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:12px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+/* 商品库 */
+.cat-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.cat-tools input{flex:1;min-width:160px}
+.grid-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.item{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff}
+.item .top{display:flex;gap:9px;align-items:flex-start}
+.item img{width:42px;height:42px;border-radius:7px;object-fit:cover;border:1px solid var(--line);background:var(--cream);flex:0 0 42px}
+.item .ph{width:42px;height:42px;border-radius:7px;background:var(--cream);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--faint);flex:0 0 42px}
+.item b{font-size:12px;display:block;line-height:1.35}
+.item .sku{font-size:9.5px;color:var(--faint);margin-top:2px}
+.item .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px;padding-top:8px;border-top:1px solid var(--line2)}
+.item .price{font-size:13px;font-weight:700;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.item .moqs{font-size:9.5px;color:var(--faint)}
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;margin-top:12px;font-size:11px;color:var(--muted)}
+/* 联系人与沟通 */
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:var(--cream)}
+.person .who{display:flex;align-items:center;gap:9px}
+.person .av{width:32px;height:32px;border-radius:50%;background:var(--green-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 32px}
+.person .nm{font-size:12.5px;font-weight:600}
+.person .ti{font-size:10px;color:var(--faint)}
+.person a{font-size:11px;color:var(--green);text-decoration:none;word-break:break-all;display:inline-block;margin-top:7px}
+.person a:hover{text-decoration:underline}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;padding:4px 2px;margin-top:10px}
+.msg{max-width:78%;padding:8px 11px;border-radius:11px;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.msg.them{background:var(--cream);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:3px}
+.msg.me{background:var(--lime);border:1px solid #d6e8bd;align-self:flex-end;border-bottom-right-radius:3px}
+.msg .by{font-size:9px;color:var(--faint);margin-bottom:3px}
+.msg .at{font-size:9px;color:var(--faint);margin-top:4px;text-align:right}
+.chat-empty{text-align:center;color:var(--faint);font-size:11.5px;padding:18px}
+.say{display:flex;gap:8px;margin-top:10px;align-items:flex-end}
+.say textarea{min-height:44px;max-height:120px}
+.notice{border-radius:9px;padding:10px 12px;font-size:11.5px;margin-top:10px}
+.notice.warn{background:#fdf6ec;border:1px solid #f0dfc4;color:#7a5312}
+.notice.ok{background:var(--lime);border:1px solid #d6e8bd;color:var(--green-deep)}
+.notice.err{background:#fdf1ee;border:1px solid #f2d3c9;color:var(--red)}
+.badge{display:inline-block;font-size:9.5px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:#fbfcf7}
+.badge.ok{background:var(--lime);border-color:#d6e8bd;color:var(--green-deep)}
+.badge.pend{background:#fdf6ec;border-color:#f0dfc4;color:#7a5312}
+.badge.rej{background:#fdf1ee;border-color:#f2d3c9;color:var(--red)}
+/* 行级标记：一行一个意见，点一下选中，再点取消。
+   单独占一整行（colspan），不塞进「产品」单元格 —— 手机下产品列只有 ~112px，
+   四个中文字圆片正好顶满边框，视觉上是压线的；而且产品名稍长就会换行。
+   横跨整行后有 320px 可用，四个圆片一行排得开，也不需要 2×2。 */
+.marks{display:flex;gap:6px;flex-wrap:wrap}
+.mark{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;font-size:10.5px;color:var(--muted);line-height:1.5}
+.mark:hover{border-color:var(--green)}
+.mark.on{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.mark.on.requote{background:var(--blue);border-color:var(--blue)}
+.mark.on.cancel{background:var(--red);border-color:var(--red)}
+.mark.on.hold{background:var(--amber);border-color:var(--amber)}
+.mark:disabled{opacity:.45;cursor:default}
+/* 分隔线只画在「标记行」底部，商品行自己那条去掉，否则每行出现双线 */
+tr[data-sku] td{border-bottom:0}
+.marks-row td{border-bottom:1px solid var(--line2);padding-top:0;padding-bottom:10px}
+.mark-summary{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
+.mark-summary b{color:var(--ink)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-size:11.5px;color:var(--muted)}
+.tab.on{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+@media(max-width:760px){
+  .meta{grid-template-columns:1fr 1fr}.contacts{grid-template-columns:1fr}
+  .wrap{padding:18px 14px 80px}h1{font-size:20px}
+  /* 产品 / 数量 / 单价 / 小计 四列在 375px 上并排必然互相挤：产品名断行、
+     数量输入框被裁掉一位。改成每行一张"卡片"：
+       第 1 行  品名(占满)      小计(右，加粗)
+       第 2 行  数量控件        单价(右)
+       第 3 行  四个标记圆片(整行)
+     规格/起订列在手机上继续收起。 */
+  thead{display:none}
+  table,tbody{display:block}
+  /* 每个 tr 是独立的 grid，第二列若用 auto，各行的 1fr 会随本行小计位数变化，
+     数量控件就会逐行错位。第二列固定 96px + 数量列左对齐，三行才对得上。 */
+  tr[data-sku]{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;column-gap:10px;padding-top:12px}
+  tr[data-sku] td{display:block;padding:0}
+  tr[data-sku] td:nth-child(2){display:none}
+  tr[data-sku] td:nth-child(1){grid-area:1/1}
+  tr[data-sku] td:nth-child(5){grid-area:1/2;text-align:right}
+  tr[data-sku] td:nth-child(3){grid-area:2/1;text-align:left}
+  tr[data-sku] td:nth-child(4){grid-area:2/2;text-align:right}
+  .marks-row{display:block}
+  .marks-row td{display:block;padding:8px 0 12px}
+  .mark{padding:4px 10px}
+}
+/* 确认/反馈面板。原来是 window.prompt()：iOS Safari 会拦连续 prompt（第二个直接被
+   吞掉），Android WebView 里干脆不弹，客户点了「确认接受」什么都没发生。
+   改成页面内表单，看得见、能回退、也不会被浏览器拦。 */
+.sheet{position:fixed;inset:0;background:rgba(18,26,22,.45);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.sheet-card{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 34px rgba(0,0,0,.2);max-height:88vh;overflow-y:auto}
+.sheet-card h3{margin:0 0 6px;font-size:15px}
+.sheet-card .hint{margin:0 0 12px;display:block}
+.sheet-card .field{margin-bottom:10px}
+.sheet-card label{display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.sheet-card .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.sheet-card .foot .btn{flex:0 0 auto}
+@media(min-width:640px){.sheet{align-items:center}.sheet-card{border-radius:16px;max-width:520px}}
+/* 报价与目录内容不允许选中复制（配合下面的右键拦截）。合法需要纸面文件的走联系人。 */
+.no-copy{user-select:none;-webkit-user-select:none}
+img{-webkit-user-drag:none;user-select:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><img src="/petin-mark.png" alt="PetIn.AI"><div><b>PetIn.AI</b><span>Quote &amp; Sourcing</span></div></div>
+  <div id="app"><div class="card"><p>正在加载报价…</p></div></div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => Number(n || 0).toLocaleString('en-US');
+const money = (n, cur) => (cur ? cur + ' ' : '') + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtAt = s => { const d = new Date(s); return isNaN(d) ? '' : `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+const token = decodeURIComponent(location.pathname.split('/').filter(Boolean).pop() || '');
+
+let data = null;
+let drafts = {};            // sku -> 客户填的数量（未提交）
+let marks = {};             // sku -> 客户对这一行的意见（agree/requote/cancel/hold）
+let MARK_NOTE = '';         // 逐行反馈的备注，跨一次重渲染保留
+let cursor = 0;             // 轮询游标
+let polling = null;
+let catPage = 1, catQ = '';
+let tab = 'quote';
+let flash = null;           // 提交后的提示，跨一次重渲染保留
+
+const DEC_LABEL = { agree: '同意', requote: '更新报价', cancel: '取消这行', hold: '保留待定' };
+
+/* 服务端存过的标记要回填：不然客户刷新一次页面，刚才点的"取消这行"
+   就看不见了，会以为没提交成功，然后重复标一遍。 */
+function seedMarks() {
+  marks = {};
+  for (const d of (data?.portal?.decisions || [])) marks[d.sku] = d.decision;
+}
+const markedSkus = () => Object.keys(marks).filter(k => marks[k]);
+const marksBlockingAccept = () => markedSkus().filter(k => marks[k] !== 'agree');
+
+/* 防顺手拿走：禁右键与拖拽。能拦住"另存为/查看图片"，拦不住截屏 —— 这一层只能这样。 */
+['contextmenu', 'dragstart'].forEach(ev =>
+  document.addEventListener(ev, e => {
+    if (e.target.closest('.no-copy') || e.target.tagName === 'IMG') e.preventDefault();
+  }));
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  let j = null;
+  try { j = await r.json(); } catch { j = {}; }
+  if (!r.ok) { const err = new Error(j.error || `HTTP ${r.status}`); err.status = r.status; throw err; }
+  return j;
+}
+
+async function load() {
+  try {
+    data = await api('/api/public/quotes/' + encodeURIComponent(token));
+    drafts = {};
+    seedMarks();
+    MARK_NOTE = '';
+    cursor = data.portal.messages.length ? data.portal.messages[data.portal.messages.length - 1].id : 0;
+    render();
+    startPolling();
+  } catch (e) {
+    /* 服务端已把「无效 / 已过期 / 已停用」分开说清楚了，这里原样转述，
+       不要自己再编一个"可能已过期"—— 停用的链接说成过期，客户会一直干等。 */
+    const extra = e.status === 410 ? '' : '请核对链接是否完整（复制时被截断也会打不开）。';
+    $('#app').innerHTML = `<div class="card"><h1>无法打开这份报价</h1>
+      <p style="color:var(--red);margin-top:8px">${esc(e.message)}</p>
+      <p class="hint" style="margin-top:10px">${extra}需要重新获取请联系你的对接业务。</p></div>`;
+  }
+}
+
+const lineOf = sku => data.lines.find(l => String(l.sku) === String(sku));
+const effQty = sku => (drafts[sku] !== undefined ? Number(drafts[sku]) : Number(lineOf(sku).qty));
+const effTotal = () => data.lines.reduce((s, l) => s + effQty(l.sku) * Number(l.unit_price), 0);
+const dirty = () => Object.keys(drafts).some(k => Number(drafts[k]) !== Number(lineOf(k).qty));
+
+function markChips(sku) {
+  const cur = marks[sku] || '';
+  const locked = data?.quote?.status === 'accepted';
+  return `<div class="marks" data-marks="${esc(sku)}">${Object.keys(DEC_LABEL).map(k =>
+    `<button type="button" class="mark${cur === k ? ` on ${k}` : ''}" data-mark="${k}" data-sku="${esc(sku)}"${locked ? ' disabled' : ''}>${DEC_LABEL[k]}</button>`).join('')}</div>`;
+}
+function markSummaryHtml() {
+  const marked = markedSkus();
+  if (!marked.length) return '';
+  const unmarked = data.lines.length - marked.length;
+  return `<div class="mark-summary">
+    ${Object.keys(DEC_LABEL).filter(k => marked.some(s => marks[s] === k))
+      .map(k => `<span>${DEC_LABEL[k]} <b>${marked.filter(s => marks[s] === k).length}</b> 行</span>`).join('')}
+    ${unmarked ? `<span>未标记 <b>${unmarked}</b> 行（按原样）</span>` : ''}
+  </div>`;
+}
+/* 已经有确认记录 = 这单确认过了。再点「确认接受」只会撞 409 already used，
+   而且客户会以为自己在改什么。直接锁成「已确认接受」，要改就点「要求调整」。 */
+const alreadyAccepted = () => !!(data && data.portal && data.portal.acceptance);
+
+/* 标了非「同意」的行时，为什么不能整单确认 —— 必须写出来。
+   只放在按钮 title 上等于没写：手机上根本没有 hover。 */
+function acceptWarnHtml() {
+  const blocking = marksBlockingAccept();
+  if (!blocking.length) return '';
+  return `<div class="notice warn" style="margin-top:8px">你标了 <b>${blocking.length}</b> 行不是「同意」，所以「确认接受本报价」暂时不能点 —— 它代表整单接受。要么把这些行改回「同意」，要么先「提交逐行意见」，等业务按你的意见出更新版再来确认。</div>`;
+}
+/* 标完一行只动这一行的圆片与上方计数，不整页重渲染 ——
+   整页重渲染会把客户正在填的数量输入框焦点弄丢。 */
+function syncMarkBar() {
+  const marked = markedSkus(), blocking = marksBlockingAccept();
+  const btn = $('#btn-marks');
+  if (btn) { btn.disabled = !marked.length; btn.textContent = `提交逐行意见${marked.length ? ` (${marked.length})` : ''}`; }
+  const sum = $('#mark-sum');
+  if (sum) sum.innerHTML = markSummaryHtml();
+  /* 提示条也是 render() 才生成的，点标记时只走这里 —— 不补这一句，
+     客户点完标记看到的就是一个灰掉、又不知道为什么灰的按钮。 */
+  const warn = $('#accept-warn');
+  if (warn) warn.innerHTML = acceptWarnHtml();
+  const acc = $('#btn-accept');
+  if (acc) {
+    const hasDraft = dirty();
+    const done = alreadyAccepted();
+    acc.disabled = done || hasDraft || blocking.length > 0;
+    acc.textContent = done ? '已确认接受' : '确认接受本报价';
+    acc.title = done ? '本单已确认接受；要改价请点「要求调整」'
+      : hasDraft ? '先提交或还原数量变更'
+      : blocking.length ? `你有 ${blocking.length} 行标了非「同意」，整单确认前请先改回来，或让业务先出更新版` : '';
+  }
+}
+
+function render() {
+  const q = data.quote, p = data.portal, t = data.terms || {};
+  const hasDraft = dirty();
+  const nowTotal = effTotal();
+
+  const linesHtml = data.lines.map(l => {
+    const qty = effQty(l.sku), moq = Number(l.moq || 1);
+    const low = moq > 1 && qty < moq;
+    return `<tr data-sku="${esc(l.sku)}">
+      <td><div class="pname">${esc(l.product)}</div><div class="psku">${esc(l.sku)}</div></td>
+      <td>${esc(l.specs || '—')}
+        <div class="moq ${low ? 'bad' : ''}">起订 ${num(moq)}${low ? ' · 已低于起订量' : ''}</div></td>
+      <td class="num"><div class="qty ${low ? 'low' : ''}">
+        <button type="button" data-step="-1" data-sku="${esc(l.sku)}" aria-label="减少">−</button>
+        <input type="text" inputmode="numeric" data-qty="${esc(l.sku)}" value="${qty}">
+        <button type="button" data-step="1" data-sku="${esc(l.sku)}" aria-label="增加">+</button>
+      </div></td>
+      <td class="num">${money(l.unit_price, q.currency)}</td>
+      <td class="num"><b>${money(qty * Number(l.unit_price), '')}</b></td>
+    </tr>
+    <tr class="marks-row"><td colspan="5">${markChips(l.sku)}</td></tr>`;
+  }).join('');
+
+  /* 只标了一部分行、剩下的还没表态 —— 这个组合最容易被误读成"全都同意了"。
+     所以把计数摆出来，并且把"还没标"明确写成一个数。 */
+  const marked = markedSkus();
+  const blocking = marksBlockingAccept();
+  const unmarked = data.lines.length - marked.length;
+  const markSummary = marked.length ? `<div class="mark-summary">
+      ${Object.keys(DEC_LABEL).filter(k => marked.some(s => marks[s] === k))
+        .map(k => `<span>${DEC_LABEL[k]} <b>${marked.filter(s => marks[s] === k).length}</b> 行</span>`).join('')}
+      ${unmarked ? `<span>未标记 <b>${unmarked}</b> 行（按原样）</span>` : ''}
+    </div>` : '';
+
+  const delta = nowTotal - Number(q.total);
+  void delta;
+
+  $('#app').innerHTML = `
+  <div class="card">
+    <div class="card-head">
+      <div><h1>${esc(q.id)}</h1><p>${esc(q.company_name)} · ${esc(q.incoterm)} · v${q.version}</p></div>
+      <div style="text-align:right"><span class="badge ${q.status === 'accepted' ? 'ok' : ''}">${esc(statusText(q.status))}</span>
+        <div class="hint" style="margin-top:5px">有效期至 ${esc(q.valid_until || '—')}</div></div>
+    </div>
+    <div class="meta">
+      <div><label>币种</label><b>${esc(q.currency)}</b></div>
+      <div><label>贸易条款</label><b>${esc(q.incoterm)}</b></div>
+      <div><label>付款</label><b>${esc(t.payment_terms || '—')}</b></div>
+      <div><label>生产周期</label><b>${esc((t.production_lead_time || 30) + ' 天')}</b></div>
+    </div>
+
+    <div class="tabs" style="margin-top:16px">
+      <button class="tab ${tab === 'quote' ? 'on' : ''}" data-tab="quote">报价明细</button>
+      <button class="tab ${tab === 'catalog' ? 'on' : ''}" data-tab="catalog">选品目录${p.catalog ? ` · ${num(p.catalog.count)}` : ''}</button>
+      <button class="tab ${tab === 'talk' ? 'on' : ''}" data-tab="talk">联系业务</button>
+    </div>
+
+    ${tab === 'quote' ? `
+      <div class="no-copy">
+        <table><thead><tr><th>产品</th><th>规格 / 起订</th><th class="num">数量</th><th class="num">单价</th><th class="num">小计</th></tr></thead>
+        <tbody>${linesHtml}</tbody></table>
+      </div>
+      <div class="sum">
+        <div><p class="hint" style="margin:0">数量可直接加减；单价按本报价执行，不改价。</p>
+          <div class="delta" id="delta" style="display:none"></div></div>
+        <div class="to"><small>合计 ${esc(q.currency)}</small><b id="sum-total">${money(nowTotal, '')}</b></div>
+      </div>
+      <div id="mark-sum">${markSummary}</div>
+      <input type="text" id="mark-note" placeholder="给业务的整体备注（可选）：例如交期必须 12/20 前" value="" style="margin-top:10px">
+      <div class="actions">
+        <button class="btn" data-act="submit-marks" id="btn-marks" ${marked.length ? '' : 'disabled'}>提交逐行意见${marked.length ? ` (${marked.length})` : ''}</button>
+        <button class="btn primary" data-act="submit-qty" id="btn-submit" ${hasDraft ? '' : 'disabled'}>提交数量变更</button>
+        <button class="btn" data-act="reset-qty" id="btn-reset" ${hasDraft ? '' : 'disabled'}>还原数量</button>
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn primary" data-act="accept" id="btn-accept" ${alreadyAccepted() || hasDraft || blocking.length ? `disabled title="${alreadyAccepted() ? '本单已确认接受；要改价请点「要求调整」' : hasDraft ? '先提交或还原数量变更' : `你有 ${blocking.length} 行标了非「同意」，整单确认前请先改回来，或让业务先出更新版`}"` : ''}>${alreadyAccepted() ? '已确认接受' : '确认接受本报价'}</button>
+        <button class="btn" data-act="ask" id="btn-ask" ${hasDraft ? 'disabled title="先提交或还原数量变更"' : ''}>要求调整</button>
+      </div>
+      <div id="accept-warn">${acceptWarnHtml()}</div>
+      <p class="hint" style="margin-top:8px">逐行意见可以只标几行：同意 = 照现价现量要；更新报价 = 这行价格要再谈；取消这行 = 不要了；保留待定 = 稍后再定。业务会按你的逐行意见出更新版。</p>
+      <div id="qmsg">${flash ? `<div class="notice ${flash.kind}">${esc(flash.text)}</div>` : ''}</div>
+    ` : ''}
+
+    ${tab === 'catalog' ? `
+      <div class="cat-tools">
+        <input type="text" id="cat-q" placeholder="搜索 SKU 或品名" value="${esc(catQ)}">
+        <button class="btn small" data-act="cat-search">搜索</button>
+      </div>
+      <div id="cat-list"><p class="hint">加载中…</p></div>
+    ` : ''}
+
+    ${tab === 'talk' ? `
+      <div class="contacts" style="margin-bottom:14px">
+        ${p.contact ? `<div class="person"><div class="who"><div class="av">${esc((p.contact.name||'?').slice(0,1))}</div>
+          <div><div class="nm">${esc(p.contact.name)}</div><div class="ti">${esc(p.contact.title || '对接业务')}</div></div></div>
+          <a href="mailto:${esc(p.contact.email)}">${esc(p.contact.email)}</a></div>` : `<div class="person"><p class="hint">未指定对接业务</p></div>`}
+        ${p.manager ? `<div class="person"><div class="who"><div class="av" style="background:var(--blue)">${esc((p.manager.name||'?').slice(0,1))}</div>
+          <div><div class="nm">${esc(p.manager.name)}</div><div class="ti">${esc(p.manager.title || '主管')}</div></div></div>
+          <a href="mailto:${esc(p.manager.email)}">${esc(p.manager.email)}</a></div>` : `<div class="person"><p class="hint">主管信息未设置</p></div>`}
+      </div>
+      <p class="hint">消息只在你与对方之间单线可见，其他客户看不到。</p>
+      <div class="chat" id="chat"></div>
+      <div class="say">
+        <textarea id="say-body" placeholder="想确认包装、交期、认证或价格，直接写在这里…"></textarea>
+        <button class="btn primary" data-act="say">发送</button>
+      </div>
+      <div id="tmsg"></div>
+    ` : ''}
+  </div>
+
+  ${p.changes.length ? `<div class="card">
+    <div class="card-head"><h2>你的数量变更记录</h2><span class="hint">业务确认后生成新版本</span></div>
+    ${p.changes.map(c => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:11.5px">
+      <div>${(c.lines || []).map(l => `<b>${esc(l.sku)}</b> ${num(l.qty_before)}→${num(l.qty_after)}`).join('，')}
+        ${c.note ? `<div class="hint">${esc(c.note)}</div>` : ''}</div>
+      <div style="text-align:right;white-space:nowrap">
+        <span class="badge ${c.status === 'accepted' ? 'ok' : c.status === 'rejected' ? 'rej' : 'pend'}">${c.status === 'accepted' ? '已采纳' : c.status === 'rejected' ? '未采纳' : '待确认'}</span>
+        <div class="hint" style="margin-top:3px">${esc(fmtAt(c.at))}</div></div>
+    </div>`).join('')}
+  </div>` : ''}
+
+  ${p.allow_pdf ? `<div class="card"><div class="card-head"><h2>正式文件</h2><span class="hint">业务已为本报价开放下载</span></div>
+    <div class="actions"><button class="btn" data-act="pdf">下载 PDF</button></div></div>` : ''}
+  `;
+
+  if (tab === 'catalog' && !$('#cat-list').dataset.loaded) loadCatalog();
+  if (tab === 'talk') {
+    renderChat();
+    const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
+  }
+  flash = null;   // 提示只展示一次，下次重渲染不再重复
+}
+
+/* 报价状态的中文文案。客户页上出现 po_confirmed 这种内部枚举就是漏配 ——
+   缺一个键就 fallback 成原始英文，而这一页正是客户看得最多的地方。
+   （quote-ui-static 里有一条用例钉住"服务端能写的状态都要有中文"。） */
+function statusText(s) {
+  return {
+    draft: '草稿', revising: '改版中', pending_approval: '待审批',
+    approved: '已批准', sent: '已发出', feedback: '客户反馈中',
+    accepted: '已确认', rejected: '已拒绝',
+    po_confirmed: '已收到 PO', production: '生产中', in_production: '生产中',
+    shipped: '已出运', completed: '已完成', closed: '已结案', cancelled: '已取消',
+  }[s] || s;
+}
+
+/* ── 数量 ───────────────────────────────────────────── */
+/* 局部更新而不是整页重渲染：重渲染会让正在输入的光标丢掉位置。 */
+function syncSum() {
+  const q = data.quote;
+  const total = effTotal();
+  const t = $('#sum-total'); if (t) t.textContent = money(total, '');
+  const d = $('#delta');
+  const has = dirty();
+  if (d) {
+    if (has) {
+      const delta = total - Number(q.total);
+      d.style.display = '';
+      d.className = 'delta ' + (delta > 0 ? 'up' : 'down');
+      d.textContent = `较原报价 ${delta > 0 ? '+' : ''}${money(delta, q.currency)}`;
+    } else { d.style.display = 'none'; }
+  }
+  const b = $('#btn-submit'), r = $('#btn-reset');
+  if (b) b.disabled = !has;
+  if (r) r.disabled = !has;
+  ['accept', 'ask'].forEach(a => { const el = document.querySelector(`[data-act="${a}"]`); if (el) el.disabled = has; });
+}
+
+function setQty(sku, v) {
+  const line = lineOf(sku);
+  const moq = Number(line.moq || 1);
+  const qty = Math.max(1, Math.round(Number(v) || 0));
+  drafts[sku] = qty;
+
+  const row = document.querySelector(`tr[data-sku="${CSS.escape(String(sku))}"]`);
+  if (row) {
+    const inp = row.querySelector('input[data-qty]');
+    if (inp && document.activeElement !== inp) inp.value = qty;
+    const amount = row.querySelector('td:last-child b');
+    if (amount) amount.textContent = money(qty * Number(line.unit_price), '');
+    const box = row.querySelector('.qty');
+    const low = moq > 1 && qty < moq;
+    if (box) box.classList.toggle('low', low);
+    const note = row.querySelector('.moq');
+    if (note) {
+      note.className = 'moq' + (low ? ' bad' : '');
+      note.textContent = `起订 ${num(moq)}${low ? ' · 已低于起订量' : ''}`;
+    }
+  }
+  syncSum();
+  const el = $('#qmsg');
+  if (el && moq > 1 && qty < moq) {
+    el.innerHTML = `<div class="notice warn">${esc(sku)} 起订量 ${num(moq)}，当前 ${num(qty)} 提交会被拒。</div>`;
+  } else if (el && el.querySelector('.notice.warn')) {
+    el.innerHTML = '';
+  }
+}
+
+async function submitQty() {
+  const lines = Object.keys(drafts).filter(k => Number(drafts[k]) !== Number(lineOf(k).qty))
+    .map(k => ({ sku: k, qty: Number(drafts[k]) }));
+  if (!lines.length) return;
+  try {
+    const r = await api(`/api/public/quotes/${encodeURIComponent(token)}/qty`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lines, note: $('#qnote')?.value || '' }),
+    });
+    flash = { kind: 'ok', text: `已提交：合计 ${money(r.amount_before, data.quote.currency)} → ${money(r.amount_after, data.quote.currency)}。业务确认后生成新版本。` };
+    drafts = {};
+    await load();
+  } catch (e) {
+    $('#qmsg').innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+  }
+}
+
+/* ── 逐行意见 ───────────────────────────────────────── */
+async function submitMarks() {
+  const prev = (data.portal.decisions || []).map(d => String(d.sku));
+  const decisions = markedSkus().map(sku => {
+    const line = lineOf(sku);
+    const qty = effQty(sku);
+    const out = { sku, decision: marks[sku] };
+    /* 顺带改了数量的，把数字一起带上，业务看得出"这行要 300 件、价格再谈"。
+       只是参考值：它不会自动改单，真要改价仍要业务出新版本。 */
+    if (qty !== Number(line.qty)) out.qty = qty;
+    return out;
+  });
+  /* 之前标过、这次点掉了的，必须显式发"撤销"。不发的话它会一直留在
+     业务看到的清单里，而客户以为自己已经取消了。 */
+  const cleared = prev.filter(s => !marks[s]).map(sku => ({ sku, decision: '' }));
+  const payload = [...decisions, ...cleared];
+  if (!payload.length) return;
+  const btn = $('#btn-marks');
+  if (btn) btn.disabled = true;
+  try {
+    const r = await api(`/api/public/quotes/${encodeURIComponent(token)}/decisions`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decisions: payload, note: ($('#mark-note')?.value || '').trim() }),
+    });
+    flash = { kind: 'ok', text: `已提交逐行意见：${r.decisions.length} 行已标记，业务会按行处理，改价后给你新版本。` };
+    await load();
+  } catch (e) {
+    $('#qmsg').innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+    if (btn) btn.disabled = false;
+  }
+}
+
+/* ── 商品库 ─────────────────────────────────────────── */
+async function loadCatalog() {
+  const box = $('#cat-list');
+  if (!box) return;
+  box.innerHTML = '<p class="hint">加载中…</p>';
+  try {
+    const d = await api(`/api/public/quotes/${encodeURIComponent(token)}/catalog?page=${catPage}&q=${encodeURIComponent(catQ)}`);
+    if (!d.shared) { box.innerHTML = '<p class="hint">业务暂未共享选品目录给你。</p>'; box.dataset.loaded = '1'; return; }
+    box.innerHTML = `<div class="grid-items">${d.items.map(i => `<div class="item no-copy">
+        <div class="top">${i.image_url ? `<img src="${esc(i.image_url)}" alt="">` : `<div class="ph">无图</div>`}
+          <div><b>${esc(i.name)}</b><div class="sku">${esc(i.sku)}${i.spec ? ' · ' + esc(i.spec) : ''}</div></div></div>
+        <div class="row"><div class="price">${money(i.price, i.currency)}</div>
+          <div class="moqs">起订 ${num(i.moq || 1)}${i.carton ? ' · ' + esc(i.carton) : ''}</div></div>
+      </div>`).join('')}</div>
+      ${d.pages > 1 ? `<div class="pager">
+        <button class="btn small" data-catgo="${d.page - 1}" ${d.page <= 1 ? 'disabled' : ''}>上一页</button>
+        <span>第 ${d.page} / ${d.pages} 页 · 共 ${num(d.total)} 个</span>
+        <button class="btn small" data-catgo="${d.page + 1}" ${d.page >= d.pages ? 'disabled' : ''}>下一页</button></div>` : ''}
+      <p class="hint" style="margin-top:10px">目录仅供选品参考，价格与数量以报价单为准。</p>`;
+    box.dataset.loaded = '1';
+  } catch (e) {
+    box.innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+  }
+}
+
+/* ── 对话 ───────────────────────────────────────────── */
+function renderChat() {
+  const box = $('#chat');
+  if (!box) return;
+  const ms = data.portal.messages;
+  box.innerHTML = ms.length ? ms.map(m => `<div class="msg ${m.direction === 'sales' ? 'them' : 'me'}">
+      <div class="by">${esc(m.author || (m.direction === 'sales' ? '业务' : '我'))}</div>${esc(m.body)}
+      <div class="at">${esc(fmtAt(m.at))}</div></div>`).join('')
+    : '<div class="chat-empty">还没有消息。写下你的问题，对接业务会在这里回你。</div>';
+}
+
+async function say() {
+  const el = $('#say-body');
+  const body = (el.value || '').trim();
+  if (!body) { $('#tmsg').innerHTML = '<div class="notice err">请先写内容。</div>'; return; }
+  el.disabled = true;
+  try {
+    await api(`/api/public/quotes/${encodeURIComponent(token)}/messages`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ body }),
+    });
+    el.value = '';
+    await pullMessages();
+  } catch (e) {
+    $('#tmsg').innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+  } finally { el.disabled = false; }
+}
+
+async function pullMessages() {
+  try {
+    const d = await api(`/api/public/quotes/${encodeURIComponent(token)}/messages?after=${cursor}`);
+    if (d.items && d.items.length) {
+      data.portal.messages.push(...d.items);
+      cursor = d.cursor;
+      renderChat();
+      const c = $('#chat'); if (c) c.scrollTop = c.scrollHeight;
+    }
+  } catch (e) {
+    /* 网络抖动静默重试；但链接被停用/过期是确定性的，必须让客户当场知道，
+       否则他会一直在这个页面上打字，而对方永远收不到。 */
+    if (e.status === 410) {
+      clearInterval(polling); polling = null;
+      const c = $('#tmsg');
+      if (c) c.innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+    }
+  }
+}
+
+function startPolling() {
+  if (polling) clearInterval(polling);
+  polling = setInterval(() => { if (!document.hidden) pullMessages(); }, 6000);
+}
+
+/* ── 回执 ───────────────────────────────────────────── */
+/* 原来是 window.prompt()：iOS Safari 连续弹第二个会被直接吞掉（PO 号问完，
+   "你的称呼"那次没有反应），Android WebView 里可能一次都不弹 ——
+   客户点了「确认接受」，页面上什么都没发生。改成页面内面板。 */
+let sheetAction = null;
+
+function closeSheet() {
+  const el = document.getElementById('sheet');
+  if (el) el.remove();
+  sheetAction = null;
+}
+
+function openReceipt(action) {
+  closeSheet();
+  sheetAction = action;
+  const isAccept = action === 'accept';
+  const q = data.quote;
+  const wrap = document.createElement('div');
+  wrap.className = 'sheet';
+  wrap.id = 'sheet';
+  wrap.innerHTML = `<div class="sheet-card" role="dialog" aria-modal="true">
+    <h3>${isAccept ? '确认接受本报价' : '告诉业务要改什么'}</h3>
+    <span class="hint">${isAccept
+      ? `确认后我们会按 ${esc(q.id)} v${q.version} 的条款与价格安排 PI 与生产；这一版的条款会原样存证，之后改版不会影响你已经确认的内容。`
+      : '写清楚要改哪里（价格 / 交期 / 包装 / 认证），业务会按这些点出更新版。'}</span>
+    <div class="field"><label>你的称呼</label><input type="text" id="rc-name" value="${esc(data.portal?.acceptance?.customer_name || '')}" placeholder="便于我们记录是谁确认的"></div>
+    ${isAccept ? `<div class="field"><label>PO 号（可选，没有可留空）</label><input type="text" id="rc-po" placeholder="客户采购订单号"></div>` : ''}
+    <div class="field"><label>${isAccept ? '备注（可选）' : '需要调整的地方'}</label>
+      <textarea id="rc-note" rows="3" placeholder="${isAccept ? '例如：请按 12/20 前出运' : '例如：HARNESS-001 目标价 4.90；交期能否压到 25 天'}"></textarea></div>
+    <div id="rc-msg"></div>
+    <div class="foot">
+      <button class="btn" data-act="sheet-close">取消</button>
+      <button class="btn primary" data-act="sheet-submit">${isAccept ? '确认接受' : '提交给业务'}</button>
+    </div>
+  </div>`;
+  /* 点遮罩关闭：手机上误触面板外是很常见的动作，不该把整个页面卡住 */
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeSheet(); });
+  document.body.appendChild(wrap);
+  setTimeout(() => { const el = document.getElementById('rc-note'); if (el) el.focus(); }, 60);
+}
+
+async function submitReceipt() {
+  const action = sheetAction;
+  if (!action) return;
+  const isAccept = action === 'accept';
+  const note = (document.getElementById('rc-note')?.value || '').trim();
+  const name = (document.getElementById('rc-name')?.value || '').trim();
+  const po = (document.getElementById('rc-po')?.value || '').trim();
+  const msg = document.getElementById('rc-msg');
+  if (!isAccept && !note) {
+    if (msg) msg.innerHTML = '<div class="notice err">请先写清楚要调整什么。</div>';
+    return;
+  }
+  const btn = document.querySelector('#sheet [data-act="sheet-submit"]');
+  if (btn) { btn.disabled = true; btn.textContent = '提交中…'; }
+  try {
+    const r = await api(`/api/public/quotes/${encodeURIComponent(token)}/feedback`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, feedback: note, customer_name: name, po_no: po }),
+    });
+    closeSheet();
+    const a = r.acceptance;
+    flash = {
+      kind: 'ok',
+      text: isAccept
+        ? `已确认接受 ${a ? `v${a.version} · ${money(a.total, a.currency)}` : '本报价'}${a && a.po_no ? ` · PO ${a.po_no}` : ''}。我们会尽快出 PI 并安排生产。`
+        : '已收到，业务会按你写的问题回复新版本。',
+    };
+    await load();
+  } catch (e) {
+    if (msg) msg.innerHTML = `<div class="notice err">${esc(e.message)}</div>`;
+    if (btn) { btn.disabled = false; btn.textContent = isAccept ? '确认接受' : '提交给业务'; }
+  }
+}
+
+/* ── 事件 ───────────────────────────────────────────── */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act],[data-step],[data-tab],[data-catgo],[data-mark]');
+  if (!t) return;
+  if (t.dataset.step) {
+    const sku = t.dataset.sku;
+    return setQty(sku, effQty(sku) + Number(t.dataset.step));
+  }
+  /* 再点一次同一个标记 = 取消它。否则一旦点错，客户只能刷新页面重来。 */
+  if (t.dataset.mark) {
+    const sku = String(t.dataset.sku), k = t.dataset.mark;
+    marks[sku] = marks[sku] === k ? '' : k;
+    const box = document.querySelector(`[data-marks="${CSS.escape(sku)}"]`);
+    if (box) box.outerHTML = markChips(sku);
+    syncMarkBar();
+    return;
+  }
+  if (t.dataset.tab) { tab = t.dataset.tab; render(); return; }
+  if (t.dataset.catgo) { catPage = Math.max(1, Number(t.dataset.catgo)); const b = $('#cat-list'); if (b) delete b.dataset.loaded; loadCatalog(); return; }
+  const act = t.dataset.act;
+  if (act === 'submit-qty') return submitQty();
+  if (act === 'submit-marks') return submitMarks();
+  if (act === 'reset-qty') { drafts = {}; return render(); }
+  /* 已确认的单再来一遍只会 409，按钮虽然已禁用，这里再兜一层（键盘/脚本触发）。 */
+  if (act === 'accept') { if (alreadyAccepted()) return; return openReceipt('accept'); }
+  if (act === 'ask') return openReceipt('request_change');
+  if (act === 'sheet-close') return closeSheet();
+  if (act === 'sheet-submit') return submitReceipt();
+  if (act === 'say') return say();
+  if (act === 'cat-search') { catPage = 1; const b = $('#cat-list'); if (b) delete b.dataset.loaded; return loadCatalog(); }
+  if (act === 'pdf') return downloadPdf();
+});
+
+document.addEventListener('input', e => {
+  if (!e.target.dataset || !e.target.dataset.qty) return;
+  const sku = e.target.dataset.qty;
+  const raw = String(e.target.value || '').replace(/[^\d]/g, '');
+  if (raw !== e.target.value) e.target.value = raw;   // 只收数字，粘进来的逗号/空格直接去掉
+  setQty(sku, Math.max(1, Math.round(Number(raw) || 0)));
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sheetAction) { closeSheet(); return; }
+  if (e.target.id === 'cat-q' && e.key === 'Enter') { catQ = e.target.value; catPage = 1; const b = $('#cat-list'); if (b) delete b.dataset.loaded; loadCatalog(); }
+});
+
+async function downloadPdf() {
+  try {
+    const r = await fetch(`/api/public/quotes/${encodeURIComponent(token)}/pdf`, { method: 'POST' });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'PDF 生成失败');
+    const a = document.createElement('a');
+    a.href = 'data:application/pdf;base64,' + j.pdf_base64;
+    a.download = j.filename; a.click();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+load();
+</script>
+</body>
+</html>

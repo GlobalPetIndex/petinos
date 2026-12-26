@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="128x128" href="/petin-icon-128.png?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+<title>PetIn.AI · 开通工作台 — The Operating System for the Global Pet Trade</title>
+<style>
+:root{--cream:#fdfaf4;--surface:#fff;--ink:#1a2118;--muted:#6b7568;--faint:#9aa396;--line:#e4e6dd;--line2:#eef0e8;
+  --green:#245c3f;--green-deep:#163d2a;--lime:#eaf4da;--amber:#a9701f;--red:#b0452c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:40px 18px 80px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.brand img{height:38px;width:auto}
+.brand b{font-size:15px;letter-spacing:-.01em}
+.brand span{display:block;font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 22px 24px}
+h1{font-size:21px;margin:0 0 6px;letter-spacing:-.02em}
+p{margin:0;line-height:1.65;color:var(--muted)}
+.hint{font-size:11px;color:var(--faint);line-height:1.6}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 18px}
+.facts>div{background:var(--cream);border-radius:9px;padding:8px 10px}
+.facts label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin-bottom:3px}
+.facts b{font-size:12px;font-weight:600;overflow-wrap:anywhere;word-break:normal;line-height:1.45}
+label.f{display:block;margin-bottom:12px}
+label.f span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px;font-weight:600}
+input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;font:inherit;font-size:13px;background:#fff}
+input:focus{outline:2px solid var(--green);outline-offset:-2px}
+.btn{width:100%;border-radius:9px;padding:11px 15px;font-size:13px;font-weight:600;background:var(--green-deep);color:#fff;border:1px solid var(--green-deep);cursor:pointer;margin-top:6px}
+.btn:hover{background:var(--green)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.err{background:#fdf3ef;border:1px solid #f0d5cb;color:var(--red);border-radius:9px;padding:10px 12px;font-size:12px;margin-bottom:12px;line-height:1.6}
+.ok{background:var(--lime);border:1px solid #d9e8c3;color:var(--green-deep);border-radius:9px;padding:12px;font-size:12.5px;line-height:1.7;margin-bottom:14px}
+.foot{margin-top:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="/petin-mark.png" alt="">
+    <div><b>PetIn.AI</b><span>Quote &amp; Sourcing</span></div>
+  </div>
+  <div class="card" id="app"><div class="hint">正在核对邀请…</div></div>
+  <div class="foot"><p class="hint">这张链接只对受邀邮箱有效，且只能使用一次。</p></div>
+</div>
+
+<script>
+const token = decodeURIComponent(location.pathname.split('/')[2] || '');
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ROLE_CN = { admin:'管理员', manager:'经理', sales:'销售', finance:'财务' };
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  let j = {};
+  try { j = await r.json(); } catch (e) { j = {}; }
+  if (!r.ok) { const err = new Error(j.error || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+  return j;
+}
+
+let invite = null;
+
+async function load() {
+  try {
+    invite = await api('/api/public/invites/' + encodeURIComponent(token));
+  } catch (e) {
+    $('#app').innerHTML = `<h1>无法打开这张邀请</h1><div class="err">${esc(e.message)}</div>
+      <p class="hint">需要重新获取请联系邀请你的同事。如果你已经有账号，可以直接<a href="/">登录工作台</a>。</p>`;
+    return;
+  }
+  if (!invite.valid) {
+    $('#app').innerHTML = `<h1>这张邀请已不可用</h1><div class="err">${esc(invite.error)}</div>
+      <p class="hint">如果你已经有账号，可以直接<a href="/">登录工作台</a>。</p>`;
+    return;
+  }
+  render();
+}
+
+function render() {
+  $('#app').innerHTML = `
+    <h1>开通你的工作台</h1>
+    <p>${esc(invite.invited_by ? invite.invited_by + ' 邀请你' : '你被邀请')}加入 <b>${esc(invite.tenant.name)}</b>。
+     设置一个密码就能开始用，不用填公司信息。</p>
+    <div class="facts">
+      <div><label>邮箱</label><b>${esc(invite.email)}</b></div>
+      <div><label>角色</label><b>${esc(ROLE_CN[invite.role] || invite.role)}</b></div>
+      <div><label>租户</label><b>${esc(invite.tenant.name)}</b></div>
+      <div><label>有效期至</label><b>${esc(new Date(invite.expires_at).toLocaleDateString('zh-CN'))}</b></div>
+    </div>
+    <div id="msg"></div>
+    <label class="f"><span>你的名字</span><input id="f-name" value="${esc(invite.name || '')}" placeholder="客户看到的名字"></label>
+    <label class="f"><span>设置密码（至少 10 位）</span><input id="f-pw" type="password" autocomplete="new-password"></label>
+    <label class="f"><span>再输一次</span><input id="f-pw2" type="password" autocomplete="new-password"></label>
+    <button class="btn" id="go">开通并进入工作台</button>
+    <p class="hint" style="margin-top:10px">开通后邮箱不可修改；以后忘记密码，可以在登录页点「忘记密码」重设。</p>`;
+  $('#go').addEventListener('click', submit);
+  $('#f-pw2').addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+}
+
+async function submit() {
+  const name = $('#f-name').value.trim();
+  const pw = $('#f-pw').value;
+  const pw2 = $('#f-pw2').value;
+  const fail = m => { $('#msg').innerHTML = `<div class="err">${esc(m)}</div>`; };
+  if (pw.length < 10) return fail('密码至少 10 位');
+  if (pw !== pw2) return fail('两次输入不一样');
+  $('#go').disabled = true; $('#go').textContent = '正在开通…';
+  try {
+    const r = await api('/api/public/invites/' + encodeURIComponent(token) + '/accept',
+      { method: 'POST', body: JSON.stringify({ name, password: pw }) });
+    $('#app').innerHTML = `<h1>开通好了</h1>
+      <div class="ok">你现在是 <b>${esc(r.tenant.name)}</b> 的 ${esc(ROLE_CN[r.user.role] || r.user.role)}，登录状态已经建立。</div>
+      <button class="btn" onclick="location.href='/'">进入工作台</button>
+      <p class="hint" style="margin-top:10px">下次直接用 ${esc(r.user.email)} 登录即可。</p>`;
+  } catch (e) {
+    $('#go').disabled = false; $('#go').textContent = '开通并进入工作台';
+    fail(e.message);
+  }
+}
+
+load();
+</script>
+</body>
+</html>

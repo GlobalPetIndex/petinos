@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Entitlements for the four Electron Helper apps (Renderer / GPU / Plugin /
+  plain). They are separate bundles with their own signature, so they need
+  their own copy — a Helper signed without allow-jit fails at launch, and
+  notarisation reports it against the Helper, not against the main app,
+  which makes the error easy to misread as a main-app problem.
+-->
+<plist version="1.0">
+<dict>
+    <key>com.apple.security.cs.allow-jit</key>
+    <true/>
+    <key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+    <true/>
+    <key>com.apple.security.cs.disable-library-validation</key>
+    <true/>
+</dict>
+</plist>

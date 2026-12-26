@@ -1,0 +1,10 @@
+.git
+data-pipeline
+screenshots
+app/node_modules
+app/reports
+app/screenshots
+app/tests
+sandbox/.env
+deploy/.env.prod
+**/.DS_Store

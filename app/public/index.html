@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PetIn.AI — The Operating System for the Global Pet Trade</title>
+  <meta name="description" content="PetIn.AI is an agent-native business operating system for the global pet trade — industry intelligence, business workflows, suppliers, buyers and commerce in one intelligent operating environment. Agentic by Design. Built for Business." />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/png" sizes="128x128" href="/petin-icon-128.png?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+<div class="login-screen" id="login-screen">
+  <!-- 下载区（app.example.com 的新定位：软件下载）。桌面客户端从官网下载页分发，
+       这里只做「下载 Mac 版 / 打开网页工作台」两个入口，登录卡保留在下方作过渡。 -->
+  <div class="download-band" id="download-band">
+    <div class="dl-brand"><div class="mark"><img src="/petin-mark.png" alt="PetIn.AI"></div><div><b>PetIn.AI</b><span id="dl-desktop">Desktop for macOS</span></div></div>
+    <div class="dl-body">
+      <p class="dl-title" id="dl-title">在桌面运行你的宠物贸易操作系统</p>
+      <p class="dl-sub" id="dl-sub">本地模式：数据留在本机，不依赖云端。macOS arm64 · 已签名已公证。</p>
+      <div class="dl-actions">
+        <a class="btn primary dl-cta" id="dl-cta" href="https://example.com/download" target="_blank" rel="noopener">下载 Mac 客户端</a>
+        <a class="btn dl-alt" id="dl-alt" href="https://example.com/w/" target="_blank" rel="noopener">打开网页版工作台</a>
+      </div>
+    </div>
+  </div>
+  <!-- 登录屏四周的商品图墙。
+       八张图对应宠物用品八个主力品类，按行铺：猫爬架 / 人宠家具 / 玩具 / 宠物窝 /
+       饮水机 / 喂食器 / 猫砂盆 / 宠物食品。4×3 共 12 格，最后 4 格是前面图的
+       重排（相邻两格不重复），保证满屏又不出现接缝。
+       图已本地化在 public/login-art/，不挂外链 —— 源站改图不能让登录页整片失效。 -->
+  <div class="login-art" aria-hidden="true">
+    <img src="/login-art/pet-01.jpg" alt="">
+    <img src="/login-art/pet-02.jpg" alt="">
+    <img src="/login-art/pet-03.jpg" alt="">
+    <img src="/login-art/pet-04.jpg" alt="">
+    <img src="/login-art/pet-05.jpg" alt="">
+    <img src="/login-art/pet-06.jpg" alt="">
+    <img src="/login-art/pet-07.jpg" alt="">
+    <img src="/login-art/pet-08.jpg" alt="">
+    <img src="/login-art/pet-03.jpg" alt="">
+    <img src="/login-art/pet-06.jpg" alt="">
+    <img src="/login-art/pet-01.jpg" alt="">
+    <img src="/login-art/pet-08.jpg" alt="">
+  </div>
+  <!-- novalidate 是关键：
+       原生表单校验的气泡由浏览器渲染，语言取的是**操作系统**语言，不取页面语言。
+       结果就是中文 Windows/macOS 上，一个英文界面弹出中文的
+       「请在电子邮件地址中包括"@"」。把这个气泡交给页面自己画，
+       文案才会跟着页面语言走（见文件末尾的 login-i18n 脚本）。 -->
+  <form class="login-card" id="login-form" novalidate>
+    <div class="login-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" class="on">ZH</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <!-- 登录卡的文案就是品牌主张本身：品牌名只出现一次（PetIn.AI），
+         h1 是定位（全球宠物贸易的操作系统），副标题是定义句。
+         静态 HTML 与文件末尾 login-i18n 的 T.zh 必须逐字一致 —— js 一加载
+         paint() 就会把 #lg-h1/#lg-sub 的 textContent 整体替换掉，
+         两边不同步的结果是「闪一下另一句话」。 -->
+    <div class="login-brand"><div class="mark"><img src="/petin-mark.png" alt="PetIn.AI"></div><div><b>PetIn.AI</b></div></div>
+    <h1 id="lg-h1">全球宠物贸易的操作系统</h1>
+    <p class="hint" id="lg-sub">Agentic by Design. Built for Business. 把行业情报、业务流程、供应商、买家与交易连成一个智能经营环境 —— 发现机会、维护关系、执行贸易。</p>
+    <label><span id="lg-mail">邮箱</span><input id="login-email" type="email" autocomplete="username" value="admin@example.com" required></label>
+    <label><span id="lg-pass">密码</span><div class="password-wrap"><input id="login-password" type="password" autocomplete="current-password" required><button type="button" id="toggle-password" class="password-toggle" aria-label="显示密码" data-aria="显示密码">显示</button></div></label>
+    <p class="hint" id="login-env" style="margin-top:10px"></p>
+    <div id="login-error" class="login-error" role="alert" aria-live="polite"></div>
+    <button class="btn primary" type="submit" style="width:100%;justify-content:center" id="lg-submit">登录</button>
+    <p class="hint" style="margin-top:12px"><a href="#" id="forgot-open">忘记密码？</a>　<a href="#" id="register-open">注册账号</a></p>
+    <p class="hint" id="lg-note">账号由管理员分配；也可以自己注册一个新工作台；生产环境请使用强密码。</p>
+    <div id="register-box" hidden>
+      <div class="forgot-sep"></div>
+      <label><span id="lg-reg-name">你的姓名</span><input id="register-name" type="text" autocomplete="name" placeholder="Name"></label>
+      <label><span id="lg-reg-company">公司名（可选）</span><input id="register-company" type="text" autocomplete="organization" placeholder="Company"></label>
+      <label><span id="lg-reg-pass">设置密码（至少 10 位）</span><input id="register-password" type="password" autocomplete="new-password"></label>
+      <button class="btn" type="button" id="register-send" style="width:100%;justify-content:center">注册并进入</button>
+      <div id="register-msg" class="hint" style="margin-top:8px"></div>
+    </div>
+    <div id="forgot-box" hidden>
+      <div class="forgot-sep"></div>
+      <label><span id="lg-forgot-title">你的登录邮箱</span><input id="forgot-email" type="email" autocomplete="username" placeholder="name@company.com"></label>
+      <button class="btn" type="button" id="forgot-send" style="width:100%;justify-content:center">发送重置链接</button>
+      <div id="forgot-msg" class="hint" style="margin-top:8px"></div>
+    </div>
+  </form>
+</div>
+<div class="app" id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand" title="PetIn.AI — The Operating System for the Global Pet Trade">
+      <div class="mark"><img src="/petin-mark.png" alt="PetIn.AI"></div>
+      <div><b>PetIn.AI</b><span id="brand-ver">—</span></div>
+    </div>
+    <div class="env" id="env-tag" title="正在确认环境…"><i></i> 连接中…</div>
+    <nav>
+      <div class="nav-label">工作台</div>
+      <button class="nav active" data-view="today" data-group="工作台"><span>今天</span><em id="nav-today">0</em></button>
+      <button class="nav" data-view="inbox" data-group="工作台"><span>邮件台</span><em id="nav-inbox">0</em></button>
+      <button class="nav sub" data-view="tasks" data-group="工作台"><span>任务</span><em id="nav-tasks">0</em></button>
+      <button class="nav sub" data-view="support" data-group="工作台"><span>工单与支持</span></button>
+      <button class="nav sub" data-view="automation" data-group="工作台"><span>自动化</span></button>
+      <button class="nav sub" data-view="agent" data-group="工作台"><span>智能体</span><em id="nav-agent">0</em></button>
+
+      <div class="nav-label">组织与权限</div>
+      <button class="nav" data-view="org" data-group="组织与权限"><span>成员与角色</span></button>
+
+      <div class="nav-label">商品中心</div>
+      <button class="nav" data-view="products" data-group="商品中心"><span>商品主档</span></button>
+      <button class="nav sub" data-view="public-catalog" data-group="商品中心"><span>平台商品中心</span></button>
+      <button class="nav sub" data-view="compliance" data-group="商品中心"><span>合规台账</span></button>
+
+      <div class="nav-label">情报中心</div>
+      <button class="nav" data-view="intel" data-group="情报中心"><span>情报流</span></button>
+
+      <div class="nav-label">市场中心</div>
+      <button class="nav" data-view="shows" data-group="市场中心"><span>展会 / Trade Show</span><em id="nav-shows">0</em></button>
+
+      <div class="nav-label">线索中心</div>
+      <button class="nav" data-view="pipeline" data-group="线索中心"><span>商机</span><em id="nav-pipeline">0</em></button>
+      <button class="nav sub" data-view="enterprises" data-group="线索中心"><span>本地客户数据库</span></button>
+      <a class="nav sub" href="/import.html" style="text-decoration:none" data-group="线索中心"><span>客户资源导入</span><em>导入</em></a>
+
+      <div class="nav-label">订单中心</div>
+      <button class="nav" data-view="quotes" data-group="订单中心"><span>报价</span><em id="nav-quotes">0</em></button>
+      <button class="nav sub" data-view="samples" data-group="订单中心"><span>样品</span><em id="nav-samples">0</em></button>
+      <button class="nav sub" data-view="contracts" data-group="订单中心"><span>合同</span></button>
+      <button class="nav sub" data-view="invoices" data-group="订单中心"><span>发票</span></button>
+      <button class="nav sub" data-view="payments" data-group="订单中心"><span>付款</span></button>
+
+      <div class="nav-label">交付中心</div>
+      <button class="nav" data-view="suppliers" data-group="交付中心"><span>供应商</span><em id="nav-suppliers">0</em></button>
+      <button class="nav sub" data-view="orders" data-group="交付中心"><span>单据 / 订单</span></button>
+      <button class="nav sub" data-view="documents" data-group="交付中心"><span>单证</span></button>
+      <button class="nav sub" data-view="shipments" data-group="交付中心"><span>船务</span><em id="nav-shipments">0</em></button>
+
+      <div class="nav-label">审批中心</div>
+      <button class="nav" data-view="approvals" data-group="审批中心"><span>我的审批</span><em id="nav-approvals">0</em></button>
+      <button class="nav sub" data-view="risks" data-group="审批中心"><span>风险</span><em id="nav-risks">0</em></button>
+
+      <div class="nav-label">报表中台</div>
+      <button class="nav" data-view="reports" data-group="报表中台"><span>经营报表</span></button>
+
+      <div class="nav-label">GEO 发现</div>
+      <button class="nav" data-view="geo" data-group="GEO 发现"><span>AI 可见度</span></button>
+      <button class="nav sub" data-view="geo-prompts" data-group="GEO 发现"><span>提示词库</span></button>
+      <button class="nav sub" data-view="geo-citations" data-group="GEO 发现"><span>引用</span></button>
+      <button class="nav sub" data-view="geo-mentions" data-group="GEO 发现"><span>AI 回答</span></button>
+      <button class="nav sub" data-view="geo-competitors" data-group="GEO 发现"><span>竞品</span></button>
+      <button class="nav sub" data-view="geo-audit" data-group="GEO 发现"><span>GEO 审计</span></button>
+      <button class="nav sub" data-view="geo-authority" data-group="GEO 发现"><span>权威指数</span></button>
+      <button class="nav sub" data-view="geo-discovery" data-group="GEO 发现"><span>提示词挖掘</span></button>
+      <button class="nav sub" data-view="geo-content" data-group="GEO 发现"><span>内容生成</span></button>
+
+      <div class="nav-label">工具</div>
+      <button class="nav sub" data-view="calendar" data-group="工具"><span>日程</span></button>
+      <button class="nav sub" data-view="notes" data-group="工具"><span>笔记</span></button>
+      <button class="nav sub" data-view="playbook" data-group="工具"><span>外贸手册</span></button>
+      <button class="nav sub" data-view="skills" data-group="工具"><span>技能</span><em id="nav-skills">0</em></button>
+      <button class="nav sub" data-view="events" data-group="工具"><span>事件</span></button>
+      <button class="nav sub" data-view="settings" data-group="工具"><span>设置</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="sync"><i></i> 端 & 云 已同步</div>
+      <div class="user"><div class="avatar">SC</div><div><b id="side-user">Admin User</b><span id="side-role">销售 · PetIn</span></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <!-- 窄屏（窗口 < 800px，Mac 应用常见尺寸）才有用：把侧栏唤出来。
+           宽屏由 CSS 常隐，不占位置。 -->
+      <button class="nav-toggle" id="nav-toggle" data-action="nav-drawer" aria-label="展开/收起菜单" aria-expanded="false">☰</button>
+      <div class="crumb"><span id="crumb-root">工作台</span><span>/</span><b id="crumb-title">报价</b></div>
+      <div class="top-right">
+        <span class="badge"><i></i> API 在线</span>
+        <span class="badge muted">AI · DeepSeek</span>
+        <!-- 工作台内部的语言开关。登录页那个是独立的（index 底部 login-i18n），
+             两者各管各的作用域：登录页不跟工作台走，工作台也不改登录页。 -->
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="zh" class="on" aria-pressed="true">ZH</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <div class="user-menu"><span id="top-user">—</span><button class="btn small" data-action="logout">退出</button></div>
+        <button class="btn primary" id="new-quote" data-action="new-quote">新建报价</button>
+      </div>
+    </header>
+    <!-- 顶部资讯条：汇率 / 日期星期 / 四地时间。全局可见，在工作台内容之上。 -->
+    <div class="infobar" id="infobar">
+      <span class="ib-item" id="ib-fx" title="实时汇率"><i>汇率</i><b>—</b></span>
+      <span class="ib-sep"></span>
+      <span class="ib-item" id="ib-date">—</span>
+      <span class="ib-sep"></span>
+      <span class="ib-clocks" id="ib-clocks"></span>
+    </div>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+<div class="modal-back" id="modal-back" hidden><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="/i18n-dict.js"></script>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+<script>
+/* 登录页双语 + 自绘校验
+   ─────────────────────────────────────────────────────────────
+   为什么不用浏览器原生校验：原生气泡的语言取的是**操作系统**语言，
+   不取页面语言。于是中文系统上一个英文界面会弹出
+   「请在电子邮件地址中包括"@"」。把气泡收回自己画，
+   文案才能跟着页面语言走 —— 这也是 form 上加 novalidate 的原因。
+   校验逻辑本身跟原生一致（非空 / 含 @ 与域名 / 密码非空），没有放松。
+
+   服务端回来的错误（"邮箱或密码错误（还可以试 N 次）"）是中文，
+   英文模式下用 MutationObserver 就地改写。只改文本节点，
+   带 <b> 的两条忘记密码提示单独用正则处理，保住加粗的邮箱。 */
+(function () {
+  var T = {
+    zh: { h1:'全球宠物贸易的操作系统',
+          sub:'Agentic by Design. Built for Business. 把行业情报、业务流程、供应商、买家与交易连成一个智能经营环境 —— 发现机会、维护关系、执行贸易。',
+          mail:'邮箱', pass:'密码', show:'显示', hide:'隐藏', login:'登录',
+          note:'账号由管理员分配；也可以自己注册一个新工作台；生产环境请使用强密码。',
+          forgot:'忘记密码？', forgotTitle:'你的登录邮箱', forgotSend:'发送重置链接',
+          register:'注册账号', regName:'你的姓名', regCompany:'公司名（可选）',
+          regPass:'设置密码（至少 10 位）', regSubmit:'注册并进入', sending:'正在提交…',
+          errMailEmpty:'请输入邮箱地址',
+          errMailInvalid:'邮箱格式不正确，需要包含“@”和域名',
+          errPassEmpty:'请输入密码',
+          dlDesktop:'Desktop for macOS',
+          dlTitle:'在桌面运行你的宠物贸易操作系统',
+          dlSub:'本地模式：数据留在本机，不依赖云端。macOS arm64 · 已签名已公证。',
+          dlCta:'下载 Mac 客户端', dlAlt:'打开网页版工作台' },
+    en: { h1:'The Operating System for the Global Pet Trade',
+          sub:'Agentic by Design. Built for Business. Industry intelligence, business workflows, suppliers, buyers and commerce — one intelligent operating environment for discovering opportunities, managing relationships and executing trade.',
+          mail:'Mail', pass:'Password', show:'Show', hide:'Hide', login:'Log in',
+          note:'Accounts are assigned by the administrator, or you can register your own workspace. Use strong passwords in production.',
+          forgot:'Forgot your password?', forgotTitle:'Your login email', forgotSend:'Send reset link',
+          register:'Create account', regName:'Your name', regCompany:'Company (optional)',
+          regPass:'Choose a password (10+ characters)', regSubmit:'Register & continue', sending:'Submitting…',
+          errMailEmpty:'Enter your email address',
+          errMailInvalid:'That does not look like an email address — it needs an “@” and a domain',
+          errPassEmpty:'Enter your password',
+          dlDesktop:'Desktop for macOS',
+          dlTitle:'Run your pet-trade operating system on the desktop',
+          dlSub:'Local mode: data stays on your machine, no cloud dependency. macOS arm64 · signed & notarised.',
+          dlCta:'Download for Mac', dlAlt:'Open the web workspace' }
+  };
+  var lang = 'zh';
+  try { var saved = localStorage.getItem('petinos.login.lang'); if (saved === 'en' || saved === 'zh') lang = saved; } catch (e) {}
+  /* ?lang=en 优先于记忆值：市场页/邮件里的链接可以直接指定语言，
+     也省得让用户先切一次再分享。 */
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'zh') lang = q;
+  } catch (e) {}
+  var t = function (k) { return (T[lang] && T[lang][k]) || T.zh[k] || k; };
+
+  function setText(sel, text) { var el = document.querySelector(sel); if (el) el.textContent = text; }
+
+  function paint() {
+    setText('#lg-h1', t('h1'));
+    setText('#lg-sub', t('sub'));
+    setText('#lg-mail', t('mail'));
+    setText('#lg-pass', t('pass'));
+    setText('#lg-submit', t('login'));
+    setText('#lg-note', t('note'));
+    setText('#forgot-open', t('forgot'));
+    setText('#register-open', t('register'));
+    setText('#lg-reg-name', t('regName'));
+    setText('#lg-reg-company', t('regCompany'));
+    setText('#lg-reg-pass', t('regPass'));
+    var rs = document.getElementById('register-send');
+    if (rs && !rs.disabled) rs.textContent = t('regSubmit');
+    setText('#lg-or', t('or'));
+    setText('#lg-forgot-title', t('forgotTitle'));
+    setText('#dl-desktop', t('dlDesktop'));
+    setText('#dl-title', t('dlTitle'));
+    setText('#dl-sub', t('dlSub'));
+    setText('#dl-cta', t('dlCta'));
+    setText('#dl-alt', t('dlAlt'));
+    var fs = document.getElementById('forgot-send');
+    if (fs && !fs.disabled) fs.textContent = t('forgotSend');
+    var tp = document.getElementById('toggle-password');
+    var pw = document.getElementById('login-password');
+    if (tp && pw) {
+      var shown = pw.type === 'text';
+      tp.textContent = shown ? t('hide') : t('show');
+      tp.setAttribute('aria-label', shown ? t('hide') : t('show'));
+    }
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    var box = document.querySelector('.login-lang');
+    if (box) [].forEach.call(box.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.dataset.lang === lang);
+    });
+  }
+
+  /* 服务端中文 → 英文。只覆盖登录/忘记密码会碰到的那几句；
+     没匹配上的原样返回，宁可显示原文也不吞掉信息。 */
+  function translate(text) {
+    if (lang !== 'en') return text;
+    var m;
+    if ((m = /^连接：(.+)$/.exec(text))) return 'Link: ' + m[1];
+    if ((m = /^邮箱或密码错误（还可以试 (\d+) 次）$/.exec(text))) return 'Wrong email or password (' + m[1] + ' attempt' + (m[1] === '1' ? '' : 's') + ' left)';
+    if (/^邮箱或密码错误，再错一次会锁定 15 分钟$/.test(text)) return 'Wrong email or password. One more failure locks the account for 15 minutes.';
+    if (/^邮箱或密码错误$/.test(text)) return 'Wrong email or password.';
+    if (/^请输入邮箱和密码$/.test(text)) return 'Enter your email and password.';
+    if (/^先填邮箱$/.test(text)) return 'Enter your email first.';
+    if (/^登录尝试过于频繁/.test(text)) return 'Too many login attempts. Try again later.';
+    if (/^正在提交…$/.test(text)) return 'Submitting…';
+    return text;
+  }
+
+  function translateHtml(html) {
+    if (lang !== 'en') return html;
+    html = html.replace(/如果 <b>(.*?)<\/b> 在工作台有账号，重置链接已经发出，请查收邮件（含垃圾箱）。/,
+      'If <b>$1</b> has an account, a reset link has been sent — check your inbox (and spam).');
+    html = html.replace(/系统还没有开通邮件发送，链接发不出去。<br>请联系管理员在「组织与权限 → 成员」里为你生成一条重置链接。/,
+      'Email delivery is not configured, so the link cannot be sent.<br>Ask an administrator to generate a reset link for you under Organisation &rarr; Members.');
+    return html;
+  }
+
+  function fix(el) {
+    if (!el || lang !== 'en') return;
+    if (el.children.length === 0) {
+      var txt = el.textContent || '';
+      var out = translate(txt);
+      if (out !== txt) el.textContent = out;
+    } else {
+      var html = el.innerHTML || '';
+      var nh = translateHtml(html);
+      if (nh !== html) el.innerHTML = nh;
+    }
+  }
+
+  ['login-error', 'forgot-msg', 'toggle-password', 'forgot-send', 'login-env'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    new MutationObserver(function () { fix(el); }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+
+  var box = document.querySelector('.login-lang');
+  if (box) box.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-lang]');
+    if (!b) return;
+    lang = b.dataset.lang === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem('petinos.login.lang', lang); } catch (e2) {}
+    var err = document.getElementById('login-error');
+    if (err) err.textContent = '';
+    paint();
+  });
+
+  /* 捕获阶段挂：先于 app.js 的提交处理执行，
+     校验不过就 stopImmediatePropagation，请求根本不会发出去。 */
+  var form = document.getElementById('login-form');
+  if (form) form.addEventListener('submit', function (e) {
+    var email = (document.getElementById('login-email').value || '').trim();
+    var pass = document.getElementById('login-password').value || '';
+    var msg = '';
+    if (!email) msg = t('errMailEmpty');
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg = t('errMailInvalid');
+    else if (!pass) msg = t('errPassEmpty');
+    if (!msg) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    e.stopPropagation();
+    var err = document.getElementById('login-error');
+    if (err) err.textContent = msg;
+    (msg === t('errPassEmpty') ? document.getElementById('login-password') : document.getElementById('login-email')).focus();
+  }, true);
+
+  paint();
+  if (lang === 'en') ['login-error', 'login-env', 'forgot-msg', 'register-msg'].forEach(function (id) {
+    fix(document.getElementById(id));
+  });
+})();
+</script>
+</body>
+</html>

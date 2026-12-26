@@ -1,0 +1,60 @@
+# PetInOS — version control starts 2026-10-31.
+#
+# The repo did not exist until now: 1.8 GB of working code, migrations,
+# tests and DMGs had no history at all, so a bad edit was unrecoverable.
+# The rules below exist to keep that history honest and small — anything
+# reproducible from source, or any file that is measured in hundreds of MB,
+# stays out.
+#
+# What is deliberately NOT ignored, because losing it would hurt:
+#   · sandbox/sql/            the only copy of migrations 001–035
+#   · knowledge/              24 playbook skills, hand-written
+#   · app/tests/              the acceptance scripts that prove the product
+#   · screenshots/            9.4 MB of UI evidence referenced by docs/
+#   · data-pipeline/raw/      original source tables (1.7 MB)
+#   · mac-app/*.icns, *.plist icon and bundle metadata (source, not build)
+
+# ---------------------------------------------------------------- deps ---
+node_modules/
+__pycache__/
+*.pyc
+
+# ------------------------------------------------------------- builds ---
+# dist-electron/ alone is 1.5 GB of staged .app bundles and framework copies.
+# Rebuildable from electron/ + electron/build-*.sh.
+dist/
+dist-electron/
+*.dmg
+*.zip
+mac-app/AppIcon.iconset/
+
+# --------------------------------------------------------------- data ---
+# 204 MB of cleaned CSV master data. Not source, but NOT disposable either:
+# it is the staging copy behind the 98,289-company seed. Backed up outside git
+# (see deploy/backup/README.md) — do not add it here.
+data-pipeline/processed/
+
+# ------------------------------------------------------------ runtime ---
+*.log
+app/api.pid
+app/api.log
+app/sync.log
+.DS_Store
+
+# ------------------------------------------------------------ secrets ---
+# sandbox/.env holds the DeepSeek key (chmod 600). Never commit it.
+.env
+sandbox/.env
+app/.env
+deploy/.env.prod
+
+# Embedded PostgreSQL tree (103 MB, rebuilt by electron/prepare-pg.sh)
+electron/pg/
+
+# 构建归档（含旧 .app / dmg，703 MB），不进仓库
+build-archive/
+
+# 部署/调整前的临时备份，不进仓库
+*.bak-*
+*.bak
+app/public/login-art.bak-*/

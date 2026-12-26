@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: petinos
+      POSTGRES_USER: petinos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: ["petinos_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U petinos -d petinos"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    env_file: .env.prod
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: petinos
+      PGUSER: petinos
+      PETINOS_APP_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      AUTH_ENFORCE: "1"
+      BIND_HOST: "0.0.0.0"
+      # 侧栏环境标签按这个值显示。不写的话后端只能从 PGHOST 判断，而生产库里
+      # PGHOST=db（容器名），推出来的名字是"远端库"—— 不算错，但对运维没用。
+      PETINOS_ENV: "prod"
+    ports: ["127.0.0.1:7081:7081"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  petinos_pg:

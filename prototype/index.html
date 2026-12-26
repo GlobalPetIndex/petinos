@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PetInOS · 外贸智能工作台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6M12 4v2M20 12h-2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15 20c0-2.4 1.6-4 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></symbol>
+  <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 20V9l6 3V9l6 3V5h6v15z"/><path d="M7 16h2M12 16h2M17 16h2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v2h3v4h2a2 2 0 1 1 0 4h-2v4h-4v-2a2 2 0 1 0-4 0v2H5v-4H3a2 2 0 1 1 0-4h2V6h5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div>
+        <div class="brand-name">PetIn<span>OS</span></div>
+        <div class="brand-sub">TRADE OPERATING SYSTEM</div>
+      </div>
+    </div>
+
+    <button class="workspace-switch">
+      <span class="ws-dot"></span>
+      <span class="ws-text"><b>GlobalPetIndex</b><small>Scott · Owner</small></span>
+      <span class="ws-caret">⌄</span>
+    </button>
+
+    <nav class="nav">
+      <div class="nav-group">工作台</div>
+      <button class="nav-item active" data-nav="today"><svg><use href="#i-home"/></svg><span>今天</span><em>6</em></button>
+      <button class="nav-item" data-nav="pipeline"><svg><use href="#i-radar"/></svg><span>商机</span><em>14</em></button>
+      <button class="nav-item" data-nav="account"><svg><use href="#i-users"/></svg><span>客户</span></button>
+      <button class="nav-item" data-nav="quote"><svg><use href="#i-doc"/></svg><span>报价</span><em>3</em></button>
+
+      <div class="nav-group">履约</div>
+      <button class="nav-item" data-nav="orders"><svg><use href="#i-factory"/></svg><span>订单与生产</span><em>5</em></button>
+      <button class="nav-item" data-nav="docs"><svg><use href="#i-file"/></svg><span>单证</span><em>2</em></button>
+      <button class="nav-item" data-nav="shipments" data-soon="1"><svg><use href="#i-truck"/></svg><span>船务</span></button>
+
+      <div class="nav-group">洞察</div>
+      <button class="nav-item" data-nav="reports" data-soon="1"><svg><use href="#i-chart"/></svg><span>报表</span></button>
+      <button class="nav-item" data-nav="risk" data-soon="1"><svg><use href="#i-shield"/></svg><span>风险</span><em class="danger">3</em></button>
+
+      <div class="nav-group">扩展</div>
+      <button class="nav-item" data-nav="skills"><svg><use href="#i-puzzle"/></svg><span>技能</span><em>6</em></button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="sync-line"><span class="live-dot"></span> 端 & 云 已同步 <span class="sync-time">刚刚</span></div>
+      <div class="user-line">
+        <div class="avatar">SC</div>
+        <div><b>Admin User</b><small>Owner · 3 个品牌</small></div>
+        <button class="icon-mini" title="设置">⚙</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span id="crumb-root">工作台</span><span class="slash">/</span><b id="crumb-title">今天</b></div>
+      <div class="global-search" id="global-search">
+        <svg><use href="#i-search"/></svg>
+        <input placeholder="搜索公司、商机、报价、订单…" />
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="top-right">
+        <span class="cloud-badge"><span class="dot"></span> 云端在线</span>
+        <button class="icon-btn" id="notify-btn"><svg><use href="#i-bell"/></svg><i class="badge">3</i></button>
+        <button class="agent-btn" id="agent-open"><svg><use href="#i-spark"/></svg> Ask PetIn</button>
+        <div class="avatar small">SC</div>
+      </div>
+    </header>
+
+    <div class="screen-wrap">
+      <!-- TODAY -->
+      <section class="screen active" id="screen-today">
+        <div class="page-head">
+          <div>
+            <h1>早上好，Scott</h1>
+            <p>今天有 <b>6 个动作</b> 需要你，3 个风险正在靠近截止时间。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" data-agent-preset="帮我把今天最值得做的三件事排个序">让 Agent 排优先级</button>
+            <button class="btn primary" data-agent-preset="用 GPI 帮我找 10 个美国狗绳买家">找新买家</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi"><span>待跟进</span><b>12</b><small>其中 3 个超时</small><i class="trend up">+4</i></div>
+          <div class="kpi"><span>报价中</span><b>$86.2k</b><small>5 个版本待审</small><i class="trend">本周</i></div>
+          <div class="kpi"><span>生产中</span><b>5 单</b><small>1 单有延期风险</small><i class="trend warn">!</i></div>
+          <div class="kpi"><span>本月回款</span><b>$42.8k</b><small>2 笔待到账</small><i class="trend up">+18%</i></div>
+        </div>
+
+        <div class="today-grid">
+          <div class="panel actions-panel">
+            <div class="panel-head">
+              <h2>今天先做这些</h2>
+              <span class="hint">按金额 × 紧迫度 × 成功率排序</span>
+            </div>
+            <div class="action-list">
+              <article class="action-card" data-open-quote>
+                <div class="action-ico amber"><svg><use href="#i-doc"/></svg></div>
+                <div class="action-body">
+                  <div class="action-top"><b>批准 Q-2026-0148 报价</b><span class="pill warn">待审批</span></div>
+                  <p>Leashes and Paws · $18,420 · 毛利 22.4%，低于目标 1.6pt</p>
+                  <div class="meta"><span>今天 14:00 前</span><span>·</span><span>销售总监审批</span></div>
+                </div>
+                <button class="btn small" data-open-quote>打开报价</button>
+              </article>
+              <article class="action-card">
+                <div class="action-ico red"><svg><use href="#i-alert"/></svg></div>
+                <div class="action-body">
+                  <div class="action-top"><b>确认染料批次延期</b><span class="pill danger">ETD 风险</span></div>
+                  <p>PO-2026-0031 · DYE-02 晚 2 天，可能影响 11/18 出运</p>
+                  <div class="meta"><span>宁波恒发</span><span>·</span><span>建议今日确认替代批次</span></div>
+                </div>
+                <button class="btn small" data-nav-target="orders">看订单</button>
+              </article>
+              <article class="action-card">
+                <div class="action-ico teal"><svg><use href="#i-users"/></svg></div>
+                <div class="action-body">
+                  <div class="action-top"><b>回复 Maya Chen 的样品问题</b><span class="pill">2 天未回</span></div>
+                  <p>已寄出 3 款样品，客户问 REACH 报告与到货时间</p>
+                  <div class="meta"><span>草稿已生成</span><span>·</span><span>今天 16:00 前</span></div>
+                </div>
+                <button class="btn small" data-agent-preset="根据 Maya Chen 的样品问题起草一封英文回复">看草稿</button>
+              </article>
+              <article class="action-card">
+                <div class="action-ico blue"><svg><use href="#i-truck"/></svg></div>
+                <div class="action-body">
+                  <div class="action-top"><b>重算 CIF：运费报价 11/02 到期</b><span class="pill warn">3 天后</span></div>
+                  <p>宁波 → Hamburg 40HQ 海运费上涨 6.4%，影响 2 个报价</p>
+                  <div class="meta"><span>货代：DSV</span><span>·</span><span>Q-2026-0142 / 0148</span></div>
+                </div>
+                <button class="btn small" data-agent-preset="运费上涨 6.4%，帮我重算这两个报价的 CIF 价格">重算</button>
+              </article>
+              <article class="action-card">
+                <div class="action-ico slate"><svg><use href="#i-file"/></svg></div>
+                <div class="action-body">
+                  <div class="action-top"><b>REACH 报告缺失，PL 不能签发</b><span class="pill danger">阻塞</span></div>
+                  <p>PO-2026-0031 · 缺少 SKU LEASH-014 的 REACH 报告</p>
+                  <div class="meta"><span>单证校验</span><span>·</span><span>需要供应商上传</span></div>
+                </div>
+                <button class="btn small" data-nav-target="docs">去单证</button>
+              </article>
+            </div>
+          </div>
+
+          <div class="today-side">
+            <div class="panel agent-brief">
+              <div class="panel-head"><h2><svg class="ico-spark"><use href="#i-spark"/></svg> Agent 简报</h2><span class="pill teal">证据 12</span></div>
+              <p class="brief-lead">今天优先处理 <b>3 件事</b>：报价审批、染料延期、运费到期。</p>
+              <p class="brief-body">Q-2026-0148 毛利 22.4%，低于目标 1.6 个点，主要来自海运上涨；PO-2026-0031 可能晚 2 天，建议先确认替代染料，再决定是否分批发运。</p>
+              <div class="evidence-chips">
+                <span>报价成本 L2</span><span>生产里程碑 L3</span><span>运费 10/29</span>
+              </div>
+              <button class="link-btn" data-agent-preset="把今天的简报展开，逐条给我证据">展开证据 <svg><use href="#i-arrow"/></svg></button>
+            </div>
+
+            <div class="panel risk-panel">
+              <div class="panel-head"><h2>风险雷达</h2><span class="hint">3 个</span></div>
+              <div class="risk-row danger"><i></i><div><b>交付延期</b><span>PO-2026-0031 · 2 天</span></div><em>高</em></div>
+              <div class="risk-row warn"><i></i><div><b>运费到期</b><span>11/02 · 影响 2 个报价</span></div><em>中</em></div>
+              <div class="risk-row warn"><i></i><div><b>毛利低于底线</b><span>Q-2026-0148 · 22.4%</span></div><em>中</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="panel">
+            <div class="panel-head"><h2>商机漏斗</h2><span class="hint">本月 · 14 个商机</span></div>
+            <div class="funnel">
+              <div class="funnel-row"><span>线索</span><div class="bar"><i style="width:92%"></i></div><b>42</b></div>
+              <div class="funnel-row"><span>询盘</span><div class="bar"><i style="width:64%"></i></div><b>14</b></div>
+              <div class="funnel-row"><span>报价</span><div class="bar"><i style="width:46%"></i></div><b>8</b></div>
+              <div class="funnel-row"><span>样品</span><div class="bar"><i style="width:28%"></i></div><b>5</b></div>
+              <div class="funnel-row"><span>赢单</span><div class="bar"><i style="width:16%"></i></div><b>2</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>最近动态</h2><span class="hint">实时</span></div>
+            <div class="feed">
+              <div><i class="dot teal"></i><p><b>Maya Chen</b> 打开了 Q-2026-0148 报价单 <span>12 分钟前</span></p></div>
+              <div><i class="dot amber"></i><p>宁波恒发更新 <b>DYE-02</b> 完成时间 → 10/30 <span>1 小时前</span></p></div>
+              <div><i class="dot blue"></i><p>Agent 完成 <b>3 家美国买家</b> 的 Account brief <span>2 小时前</span></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PIPELINE -->
+      <section class="screen" id="screen-pipeline">
+        <div class="page-head">
+          <div><h1>商机</h1><p>从 GPI 线索到赢单，一张看板管住下一步。</p></div>
+          <div class="head-actions">
+            <button class="btn ghost">导入 GPI 名单</button>
+            <button class="btn primary" data-agent-preset="根据我现有的狗绳品类，帮我找 20 个美国零售商线索">让 Agent 找线索</button>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <button class="chip active">全部 14</button><button class="chip">我的 9</button><button class="chip">美国 6</button><button class="chip">欧洲 4</button>
+          <span class="spacer"></span>
+          <button class="chip">按金额 ⌄</button><button class="chip">看板</button>
+        </div>
+        <div class="kanban">
+          <div class="kcol">
+            <div class="khead"><b>线索 / 询盘</b><span>5</span><em>$18.6k</em></div>
+            <article class="kcard" data-account="Bark & Bristle Co.">
+              <div class="kcard-top"><b>Bark & Bristle Co.</b><span class="flag">🇬🇧</span></div>
+              <p>Dog harness · 首次询盘</p>
+              <div class="kmeta"><span class="score good">71</span><span>£6.2k</span><span class="pill">待发目录</span></div>
+            </article>
+            <article class="kcard">
+              <div class="kcard-top"><b>Tailwag Supply</b><span class="flag">🇺🇸</span></div>
+              <p>Leash + bowl · RFQ</p>
+              <div class="kmeta"><span class="score">64</span><span>$4.8k</span><span class="pill">待评分</span></div>
+            </article>
+            <article class="kcard">
+              <div class="kcard-top"><b>Paws & Co. Retail</b><span class="flag">🇨🇦</span></div>
+              <p>Training pads · 展会名片</p>
+              <div class="kmeta"><span class="score">58</span><span>$2.1k</span><span class="pill">待联系</span></div>
+            </article>
+          </div>
+          <div class="kcol">
+            <div class="khead"><b>报价</b><span>4</span><em>$86.2k</em></div>
+            <article class="kcard hot" data-open-quote>
+              <div class="kcard-top"><b>Leashes and Paws</b><span class="flag">🇺🇸</span></div>
+              <p>Q-2026-0148 · FOB Ningbo</p>
+              <div class="kmeta"><span class="score good">82</span><span>$18.4k</span><span class="pill warn">待审批</span></div>
+              <div class="kfoot"><span>14:00 前</span><span class="risk-dot">毛利低</span></div>
+            </article>
+            <article class="kcard">
+              <div class="kcard-top"><b>Happy Tails Dist.</b><span class="flag">🇨🇦</span></div>
+              <p>Q-2026-0142 · CIF Vancouver</p>
+              <div class="kmeta"><span class="score good">88</span><span>$42.0k</span><span class="pill">已发送</span></div>
+            </article>
+            <article class="kcard">
+              <div class="kcard-top"><b>PetLane</b><span class="flag">🇦🇺</span></div>
+              <p>Q-2026-0139 · FOB Ningbo</p>
+              <div class="kmeta"><span class="score good">79</span><span>$27.5k</span><span class="pill">修订</span></div>
+            </article>
+          </div>
+          <div class="kcol">
+            <div class="khead"><b>样品</b><span>3</span><em>$21.4k</em></div>
+            <article class="kcard" data-account="Pawsome Retail">
+              <div class="kcard-top"><b>Pawsome Retail</b><span class="flag">🇩🇪</span></div>
+              <p>3 款样品 · DHL 在途</p>
+              <div class="kmeta"><span class="score good">76</span><span>$9.8k</span><span class="pill teal">在途</span></div>
+            </article>
+            <article class="kcard">
+              <div class="kcard-top"><b>Woof & Wander</b><span class="flag">🇳🇱</span></div>
+              <p>样品反馈待收</p>
+              <div class="kmeta"><span class="score">69</span><span>$7.4k</span><span class="pill">已签收</span></div>
+            </article>
+          </div>
+          <div class="kcol">
+            <div class="khead"><b>谈判</b><span>2</span><em>$58.0k</em></div>
+            <article class="kcard">
+              <div class="kcard-top"><b>Happy Tails Dist.</b><span class="flag">🇨🇦</span></div>
+              <p>付款条款 30/70 → 20/80</p>
+              <div class="kmeta"><span class="score good">88</span><span>$42.0k</span><span class="pill warn">等回复</span></div>
+            </article>
+            <article class="kcard">
+              <div class="kcard-top"><b>PetLane</b><span class="flag">🇦🇺</span></div>
+              <p>独家条款待确认</p>
+              <div class="kmeta"><span class="score">79</span><span>$16.0k</span><span class="pill">法务</span></div>
+            </article>
+          </div>
+          <div class="kcol">
+            <div class="khead"><b>赢单</b><span>2</span><em>$46.0k</em></div>
+            <article class="kcard won" data-nav-target="orders">
+              <div class="kcard-top"><b>Furry Depot</b><span class="flag">🇺🇸</span></div>
+              <p>PO-2026-0031 · 生产中</p>
+              <div class="kmeta"><span class="score good">82</span><span>$18.4k</span><span class="pill teal">65%</span></div>
+            </article>
+            <article class="kcard won">
+              <div class="kcard-top"><b>PawMart</b><span class="flag">🇦🇺</span></div>
+              <p>PO-2026-0028 · 待定金</p>
+              <div class="kmeta"><span class="score good">79</span><span>$27.6k</span><span class="pill warn">定金</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="screen" id="screen-account">
+        <div class="page-head account-head">
+          <div class="account-title">
+            <div class="logo-bubble">LP</div>
+            <div>
+              <h1 id="account-name">Leashes and Paws, LLC.</h1>
+              <p>🇺🇸 Portland, OR · 宠物用品零售 · 11–50 人 <span class="verified">✓ GPI 已验证</span></p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" data-agent-preset="给 Maya Chen 写一封关于样品和 REACH 报告的英文跟进邮件">起草跟进邮件</button>
+            <button class="btn primary" data-open-quote>新建报价</button>
+          </div>
+        </div>
+
+        <div class="account-grid">
+          <div class="account-main">
+            <div class="panel">
+              <div class="panel-head"><h2>客户概览</h2><span class="pill teal">线索评分 82</span></div>
+              <div class="profile-grid">
+                <div><label>GPI ID</label><b>195285</b><span class="ev L1">L1 目录</span></div>
+                <div><label>业务类型</label><b>Retailer / 品牌集合店</b><span class="ev L1">L1</span></div>
+                <div><label>主营品类</label><b>狗绳、胸背、训练用品</b><span class="ev L1">L1</span></div>
+                <div><label>年营收</label><b>$5–10M</b><span class="ev L0">L0 未验证</span></div>
+                <div><label>出口市场</label><b>美国 / 加拿大</b><span class="ev L1">L1</span></div>
+                <div><label>REACH</label><b class="warn-text">未提供</b><span class="ev L0">待确认</span></div>
+              </div>
+              <div class="missing-box">
+                <b>还缺 3 个关键事实</b>
+                <span>当前采购条款 · 交期要求 · 年采购量</span>
+                <button class="link-btn" data-agent-preset="列出这家客户还缺哪些信息，并生成一封询问邮件">让 Agent 去问 <svg><use href="#i-arrow"/></svg></button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>时间线</h2><span class="hint">最近 30 天</span></div>
+              <div class="timeline">
+                <div class="tl-item"><i></i><div><b>打开报价 Q-2026-0148</b><p>12 分钟前 · 邮件链接</p></div></div>
+                <div class="tl-item"><i></i><div><b>Maya 询问 REACH 报告</b><p>2 天前 · 邮件</p></div></div>
+                <div class="tl-item"><i></i><div><b>样品签收（3 款）</b><p>4 天前 · DHL 7843 2210</p></div></div>
+                <div class="tl-item"><i></i><div><b>报价 Q-2026-0148 发送</b><p>6 天前 · Scott</p></div></div>
+                <div class="tl-item"><i></i><div><b>从 GPI 转为客户</b><p>10 天前 · Agent Scout</p></div></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h2>联系人</h2><span class="hint">2 人 · 1 已解锁</span></div>
+              <div class="contact-row"><div class="contact-avatar">MC</div><div><b>Maya Chen</b><p>Purchasing Manager · 决策人</p></div><span class="pill teal">已解锁</span><button class="link-btn">发邮件</button></div>
+              <div class="contact-row"><div class="contact-avatar dim">DL</div><div><b>Daniel Lee</b><p>Owner · 未解锁</p></div><span class="pill">需解锁</span><button class="link-btn">解锁</button></div>
+            </div>
+          </div>
+
+          <div class="account-side">
+            <div class="panel">
+              <div class="panel-head"><h2>推荐 SKU</h2><span class="hint">按匹配度</span></div>
+              <div class="sku-row"><div class="sku-thumb">H</div><div><b>多点多点训练胸背</b><p>MOQ 500 · 匹配 92%</p></div><span>3.85</span></div>
+              <div class="sku-row"><div class="sku-thumb">L</div><div><b>反光尼龙牵引绳</b><p>MOQ 1,000 · 匹配 88%</p></div><span>1.42</span></div>
+              <div class="sku-row"><div class="sku-thumb">B</div><div><b>可折叠旅行碗</b><p>MOQ 800 · 匹配 81%</p></div><span>0.96</span></div>
+              <button class="link-btn" data-agent-preset="根据这家客户的品类和历史询盘，推荐 5 个 SKU 并说明理由">看全部推荐 <svg><use href="#i-arrow"/></svg></button>
+            </div>
+
+            <div class="panel next-best">
+              <div class="panel-head"><h2>下一步最佳动作</h2></div>
+              <p>先解决 REACH 报告，再发 PI。客户已在看报价，拖延会降低赢单率。</p>
+              <div class="nba-actions"><button class="btn small primary" data-agent-preset="生成一封给 Maya 的邮件：附 REACH 报告并确认样品交期">生成邮件</button><button class="btn small" data-nav-target="docs">查单证</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUOTE -->
+      <section class="screen" id="screen-quote">
+        <div class="page-head">
+          <div>
+            <h1>Q-2026-0148 <span class="pill warn">待审批</span></h1>
+            <p>Leashes and Paws · FOB Ningbo · USD · 有效期至 11/15</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn ghost" data-agent-preset="解释这份报价的成本构成，以及为什么毛利低于目标">让 Agent 解释</button>
+            <button class="btn" id="save-quote">保存新版本</button>
+            <button class="btn primary" id="approve-quote">请求审批</button>
+          </div>
+        </div>
+
+        <div class="quote-grid">
+          <div class="panel quote-lines">
+            <div class="panel-head"><h2>报价明细</h2><span class="hint">v3 · 修改后自动重算</span></div>
+            <table class="data-table" id="quote-table">
+              <thead><tr><th>SKU</th><th>产品</th><th class="num">数量</th><th class="num">单位成本</th><th class="num">单价</th><th class="num">小计</th><th class="num">毛利</th></tr></thead>
+              <tbody>
+                <tr data-cost="2.90"><td class="mono">HARNESS-001</td><td>多点训练胸背</td><td class="num"><input class="qty" type="number" value="2400" min="0"></td><td class="num">2.90</td><td class="num"><input class="price" type="number" value="3.85" step="0.01"></td><td class="num sub">9,240</td><td class="num mg">23.6%</td></tr>
+                <tr data-cost="1.10"><td class="mono">LEASH-014</td><td>反光尼龙牵引绳</td><td class="num"><input class="qty" type="number" value="3600" min="0"></td><td class="num">1.10</td><td class="num"><input class="price" type="number" value="1.42" step="0.01"></td><td class="num sub">5,112</td><td class="num mg">23.9%</td></tr>
+                <tr data-cost="0.70"><td class="mono">BOWL-009</td><td>可折叠旅行碗</td><td class="num"><input class="qty" type="number" value="1800" min="0"></td><td class="num">0.70</td><td class="num"><input class="price" type="number" value="0.96" step="0.01"></td><td class="num sub">1,728</td><td class="num mg">25.0%</td></tr>
+                <tr data-cost="2.35"><td class="mono">TRAVEL-022</td><td>航空托运软包</td><td class="num"><input class="qty" type="number" value="900" min="0"></td><td class="num">2.35</td><td class="num"><input class="price" type="number" value="2.60" step="0.01"></td><td class="num sub">2,340</td><td class="num mg">22.3%</td></tr>
+              </tbody>
+            </table>
+            <div class="quote-total"><span>合计 <b id="quote-total">$18,420.00</b></span><span>总成本 <b id="quote-cost">$14,295.00</b></span><span>毛利率 <b id="quote-margin">22.4%</b></span></div>
+            <div class="inline-alert"><svg><use href="#i-alert"/></svg> 毛利低于目标 24% 1.6pt，提交后需要销售总监审批。</div>
+          </div>
+
+          <div class="quote-side">
+            <div class="panel">
+              <div class="panel-head"><h2>成本拆解</h2><span class="hint">USD</span></div>
+              <div class="cost-list">
+                <div><span>EXW 出厂</span><b>11,883.00</b></div>
+                <div><span>包装 / 唛头</span><b>560.00</b></div>
+                <div><span>国内运输</span><b>420.00</b></div>
+                <div><span>报关 / 港杂</span><b>310.00</b></div>
+                <div><span>海运（40HQ）</span><b>1,020.00</b></div>
+                <div><span>保险</span><b>102.00</b></div>
+                <div class="total"><span>成本合计</span><b>14,295.00</b></div>
+                <div class="margin"><span>毛利</span><b>4,125.00</b></div>
+              </div>
+              <div class="margin-gauge"><div class="gauge-bar"><i style="width:22.4%"></i><span class="target" style="left:24%"></span></div><div class="gauge-labels"><span>0%</span><span class="target-label">目标 24%</span><span>40%</span></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>版本</h2><span class="hint">3 个</span></div>
+              <div class="version"><div><b>v3 · 当前</b><p>海运 +6.4%，毛利 22.4%</p></div><span>今天</span></div>
+              <div class="version"><div><b>v2</b><p>增加 TRAVEL-022，拆箱 24/12</p></div><span>10/26</span></div>
+              <div class="version"><div><b>v1</b><p>FOB 初始报价，毛利 25.1%</p></div><span>10/24</span></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>审批链</h2></div>
+              <div class="approval-step done"><i>✓</i><div><b>Admin User</b><p>报价编制 · 今天 10:12</p></div></div>
+              <div class="approval-step current"><i>2</i><div><b>Linda Zhou</b><p>销售总监 · 待审批</p></div></div>
+              <div class="approval-step"><i>3</i><div><b>财务</b><p>毛利例外 · 未触发</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section class="screen" id="screen-orders">
+        <div class="page-head">
+          <div><h1>PO-2026-0031 <span class="pill teal">生产中 65%</span></h1><p>Leashes and Paws · $18,420 · FOB Ningbo · ETD 11/18</p></div>
+          <div class="head-actions"><button class="btn ghost" data-agent-preset="这单延期 2 天，给我三个处理方案和成本影响">延期怎么办</button><button class="btn primary" data-agent-preset="生成这单的订单进度周报">生成周报</button></div>
+        </div>
+
+        <div class="order-grid">
+          <div class="order-main">
+            <div class="panel">
+              <div class="panel-head"><h2>生产进度</h2><span class="hint">宁波恒发 · 65%</span></div>
+              <div class="progress-big"><i style="width:65%"></i></div>
+              <div class="milestones">
+                <div class="ms done"><i>✓</i><b>合同 / PI</b><span>10/12</span></div>
+                <div class="ms done"><i>✓</i><b>定金 30%</b><span>10/15</span></div>
+                <div class="ms done"><i>✓</i><b>原料到厂</b><span>10/22</span></div>
+                <div class="ms late"><i>!</i><b>染色 DYE-02</b><span>10/30 · 晚 2 天</span></div>
+                <div class="ms active"><i>●</i><b>缝制</b><span>11/05</span></div>
+                <div class="ms"><i>○</i><b>QC</b><span>11/12</span></div>
+                <div class="ms"><i>○</i><b>订舱</b><span>11/08</span></div>
+                <div class="ms"><i>○</i><b>ETD</b><span>11/18</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>订单行</h2><span class="hint">4 个 SKU</span></div>
+              <table class="data-table">
+                <thead><tr><th>SKU</th><th>产品</th><th class="num">数量</th><th class="num">单价</th><th class="num">金额</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">HARNESS-001</td><td>多点训练胸背</td><td class="num">2,400</td><td class="num">3.85</td><td class="num">9,240</td><td><span class="pill teal">缝制中</span></td></tr>
+                  <tr><td class="mono">LEASH-014</td><td>反光尼龙牵引绳</td><td class="num">3,600</td><td class="num">1.42</td><td class="num">5,112</td><td><span class="pill warn">等染料</span></td></tr>
+                  <tr><td class="mono">BOWL-009</td><td>可折叠旅行碗</td><td class="num">1,800</td><td class="num">0.96</td><td class="num">1,728</td><td><span class="pill teal">已完成</span></td></tr>
+                  <tr><td class="mono">TRAVEL-022</td><td>航空托运软包</td><td class="num">900</td><td class="num">2.60</td><td class="num">2,340</td><td><span class="pill">待排产</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="order-side">
+            <div class="panel">
+              <div class="panel-head"><h2>交付风险</h2><span class="pill danger">2 高</span></div>
+              <div class="risk-card danger"><b>染料 DYE-02 延期 2 天</b><p>影响 ETD → 预计 11/20，客户已承诺 11/18。</p><button class="btn small" data-agent-preset="DYE-02 延期，帮我算空运/分批发运/改期的成本和交期">看方案</button></div>
+              <div class="risk-card danger"><b>REACH 报告缺失</b><p>LEASH-014 无法签发 PL，需供应商上传。</p><button class="btn small">催供应商</button></div>
+              <div class="risk-card warn"><b>订舱未锁价</b><p>海运费 11/02 到期，40HQ 可能上涨 6%。</p><button class="btn small">锁价</button></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>单证状态</h2><button class="link-btn" data-nav-target="docs">全部</button></div>
+              <div class="doc-mini"><span>PI</span><b class="ok">已批准</b></div>
+              <div class="doc-mini"><span>CI</span><b class="warn">待 HS</b></div>
+              <div class="doc-mini"><span>PL</span><b class="danger">缺 REACH</b></div>
+              <div class="doc-mini"><span>Booking</span><b>未开始</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCS -->
+      <section class="screen" id="screen-docs">
+        <div class="page-head">
+          <div><h1>单证</h1><p>所有单证从同一张订单快照生成，签发前逐字段校验。</p></div>
+          <div class="head-actions"><button class="btn ghost" data-agent-preset="检查 PO-2026-0031 的单证，列出阻塞项">让 Agent 检查</button><button class="btn primary">生成单证</button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>单证列表</h2><span class="hint">PO-2026-0031</span></div>
+          <table class="data-table doc-table">
+            <thead><tr><th>类型</th><th>编号</th><th>版本</th><th>状态</th><th>校验</th><th>更新时间</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>PI</b> 形式发票</td><td class="mono">PI-2026-0148</td><td>v2</td><td><span class="pill teal">已批准</span></td><td><span class="ok-text">12/12 字段</span></td><td>10/28 16:20</td><td><button class="link-btn">查看</button></td></tr>
+              <tr><td><b>CI</b> 商业发票</td><td class="mono">CI-2026-0031</td><td>v1</td><td><span class="pill warn">待审批</span></td><td><span class="warn-text">缺 HS code ×1</span></td><td>10/30 09:12</td><td><button class="link-btn">查看</button></td></tr>
+              <tr><td><b>PL</b> 装箱单</td><td class="mono">PL-2026-0031</td><td>v1</td><td><span class="pill danger">阻塞</span></td><td><span class="danger-text">缺 REACH 报告</span></td><td>10/30 09:15</td><td><button class="link-btn">查看</button></td></tr>
+              <tr><td><b>Booking</b> 订舱</td><td class="mono">BK-DSV-88214</td><td>—</td><td><span class="pill">未开始</span></td><td><span class="muted-text">待 PL 完成</span></td><td>—</td><td><button class="link-btn">创建</button></td></tr>
+              <tr><td><b>CO</b> 原产地证</td><td class="mono">—</td><td>—</td><td><span class="pill">未开始</span></td><td><span class="muted-text">—</span></td><td>—</td><td><button class="link-btn">创建</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="doc-grid">
+          <div class="panel doc-preview">
+            <div class="panel-head"><h2>PI-2026-0148 预览</h2><span class="pill teal">已批准</span></div>
+            <div class="paper">
+              <div class="paper-head"><div><b>PROFORMA INVOICE</b><span>PetInOS · Ningbo</span></div><span>PI-2026-0148</span></div>
+              <div class="paper-grid"><div><label>Buyer</label><b>Leashes and Paws, LLC.</b><span>Portland, OR, US</span></div><div><label>Terms</label><b>FOB Ningbo</b><span>30% TT / 70% before shipment</span></div></div>
+              <table><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Amount</th></tr><tr><td>Multi-point training harness</td><td>2,400</td><td>3.85</td><td>9,240.00</td></tr><tr><td>Reflective nylon leash</td><td>3,600</td><td>1.42</td><td>5,112.00</td></tr><tr><td>Collapsible travel bowl</td><td>1,800</td><td>0.96</td><td>1,728.00</td></tr><tr><td>Airline travel bag</td><td>900</td><td>2.60</td><td>2,340.00</td></tr></table>
+              <div class="paper-total">Total: <b>USD 18,420.00</b></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>校验规则</h2><span class="hint">自动</span></div>
+            <div class="check-row"><i class="ok">✓</i><div><b>总价 = Σ 行金额</b><span>18,420.00 = 18,420.00</span></div></div>
+            <div class="check-row"><i class="ok">✓</i><div><b>PL 不含价格</b><span>0 处泄漏</span></div></div>
+            <div class="check-row bad"><i>!</i><div><b>CI HS code 完整</b><span>缺 TRAVEL-022</span></div></div>
+            <div class="check-row bad"><i>!</i><div><b>REACH 报告</b><span>LEASH-014 未上传</span></div></div>
+            <div class="check-row"><i class="ok">✓</i><div><b>Incoterm 与报价一致</b><span>FOB Ningbo</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="screen" id="screen-skills">
+        <div class="page-head">
+          <div><h1>技能</h1><p>把你的打法装进 PetInOS：报价、看板、报表、风险，都能是一个技能。</p></div>
+          <div class="head-actions"><button class="btn ghost" data-agent-preset="根据我的业务，推荐 3 个最值得安装的技能">让 Agent 推荐</button><button class="btn primary">创建技能</button></div>
+        </div>
+        <div class="filter-bar"><button class="chip active">已安装 6</button><button class="chip">市场 24</button><button class="chip">团队私有 3</button><span class="spacer"></span><button class="chip">全部权限</button></div>
+        <div class="skill-grid">
+          <article class="skill-card installed">
+            <div class="skill-ico">Q</div><div class="skill-body"><div class="skill-top"><b>报价助手</b><span class="pill teal">已启用</span></div><p>读商品成本 + 运费 + 汇率，生成可审批的多版本报价。</p><div class="skill-meta"><span>v2.3</span><span>PetIn 官方</span><span>读取 报价/商品</span></div></div><label class="switch"><input type="checkbox" checked><i></i></label>
+          </article>
+          <article class="skill-card installed">
+            <div class="skill-ico">K</div><div class="skill-body"><div class="skill-top"><b>看板管家</b><span class="pill teal">已启用</span></div><p>按阶段、金额、风险自动整理商机看板，提示下一步。</p><div class="skill-meta"><span>v1.8</span><span>Scott</span><span>读取 商机/客户</span></div></div><label class="switch"><input type="checkbox" checked><i></i></label>
+          </article>
+          <article class="skill-card installed">
+            <div class="skill-ico">R</div><div class="skill-body"><div class="skill-top"><b>订单进度周报</b><span class="pill teal">已启用</span></div><p>每周一生成订单/生产/单证进度，邮件发给团队与客户。</p><div class="skill-meta"><span>v1.2</span><span>Scott</span><span>读取 订单/生产</span></div></div><label class="switch"><input type="checkbox" checked><i></i></label>
+          </article>
+          <article class="skill-card installed">
+            <div class="skill-ico">!</div><div class="skill-body"><div class="skill-top"><b>交付风险预警</b><span class="pill warn">需配置</span></div><p>监控生产里程碑、订舱、单证阻塞，提前 7/3/1 天预警。</p><div class="skill-meta"><span>v1.5</span><span>PetIn 官方</span><span>读取 订单/船务</span></div></div><label class="switch"><input type="checkbox" checked><i></i></label>
+          </article>
+          <article class="skill-card installed">
+            <div class="skill-ico">G</div><div class="skill-body"><div class="skill-top"><b>GPI 商机雷达</b><span class="pill teal">已启用</span></div><p>按品类/国家/规模搜索 111k 企业，评分并转成线索。</p><div class="skill-meta"><span>v3.0</span><span>PetIn 官方</span><span>读取 GPI/客户</span></div></div><label class="switch"><input type="checkbox" checked><i></i></label>
+          </article>
+          <article class="skill-card">
+            <div class="skill-ico">D</div><div class="skill-body"><div class="skill-top"><b>单证校验官</b><span class="pill">市场</span></div><p>PI/CI/PL/Booking 逐字段校验，阻止价格泄漏和 HS 缺失。</p><div class="skill-meta"><span>v1.1</span><span>PetIn Labs</span><span>读取/写入 单证</span></div></div><button class="btn small primary">安装</button>
+          </article>
+          <article class="skill-card">
+            <div class="skill-ico">S</div><div class="skill-body"><div class="skill-top"><b>展会线索扫描</b><span class="pill">市场</span></div><p>上传展会名单，自动去重、补全、评分并分配。</p><div class="skill-meta"><span>v0.9</span><span>Community</span><span>读取 GPI/客户</span></div></div><button class="btn small primary">安装</button>
+          </article>
+          <article class="skill-card">
+            <div class="skill-ico">F</div><div class="skill-body"><div class="skill-top"><b>汇率对冲提醒</b><span class="pill">市场</span></div><p>当汇率波动超过阈值，提醒重算报价与锁汇。</p><div class="skill-meta"><span>v1.0</span><span>PetIn Labs</span><span>读取 报价/财务</span></div></div><button class="btn small primary">安装</button>
+          </article>
+        </div>
+        <div class="panel skill-perm">
+          <div class="panel-head"><h2>技能权限模型</h2><span class="hint">默认最小权限</span></div>
+          <div class="perm-grid">
+            <div><b>读取</b><span>客户 / 商机 / 报价 / 订单</span></div>
+            <div><b>写入</b><span>需声明字段，且走审批</span></div>
+            <div><b>外发</b><span>独立权限，默认关闭</span></div>
+            <div><b>模型</b><span>本地 / 云端由租户策略决定</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-empty">
+        <div class="empty-page"><div class="empty-mark">P</div><h2>这个模块在原型里还没展开</h2><p>船务、报表、风险中心正在设计中。左侧可以先看今天、商机、客户、报价、订单、单证和技能。</p><button class="btn primary" data-nav-target="today">回到今天</button></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- AGENT DRAWER -->
+  <aside class="agent-drawer" id="agent-drawer">
+    <div class="agent-head">
+      <div class="agent-id"><div class="agent-orb"></div><div><b>PetIn Agent</b><span>Claude · 云端 · 可读写工作台</span></div></div>
+      <button class="icon-btn" id="agent-close">×</button>
+    </div>
+    <div class="agent-context"><span class="ctx-chip">Q-2026-0148</span><span class="ctx-chip">Leashes and Paws</span><span class="ctx-chip">证据 12</span></div>
+    <div class="agent-thread" id="agent-thread">
+      <div class="msg agent">
+        <div class="msg-role">PETIN AGENT</div>
+        <p>我在看 Q-2026-0148。毛利 22.4%，比目标低 1.6 个点，主要来自海运费上涨 6.4%。要我把三个方案算出来吗？</p>
+        <div class="msg-tools"><span>quote.compute</span><span>freight.rates</span><span>fx.snapshot</span></div>
+      </div>
+    </div>
+    <div class="agent-suggest">
+      <button data-agent-preset="解释这份报价，为什么毛利低于目标">解释毛利</button>
+      <button data-agent-preset="如果客户要求降价 3%，我还有多少空间？">降价空间</button>
+      <button data-agent-preset="起草一封给 Maya 的英文跟进邮件，附 REACH 报告和样品交期">写跟进邮件</button>
+    </div>
+    <div class="agent-input">
+      <textarea id="agent-input" rows="1" placeholder="问 PetIn Agent，或让它执行一个动作…"></textarea>
+      <button id="agent-send">↑</button>
+    </div>
+    <div class="agent-foot"><span class="dot"></span> 工具调用需审批 · 外发默认关闭</div>
+  </aside>
+  <div class="agent-scrim" id="agent-scrim"></div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="palette" id="palette">
+    <div class="palette-box">
+      <div class="palette-input"><svg><use href="#i-search"/></svg><input id="palette-input" placeholder="搜索公司、商机、报价、订单，或输入命令…" /></div>
+      <div class="palette-list">
+        <button data-nav-target="quote"><span>打开 Q-2026-0148</span><em>报价</em></button>
+        <button data-nav-target="account"><span>Leashes and Paws, LLC.</span><em>客户</em></button>
+        <button data-nav-target="orders"><span>PO-2026-0031 · 生产 65%</span><em>订单</em></button>
+        <button data-agent-preset="帮我找 10 个美国狗绳买家"><span>找 10 个美国狗绳买家</span><em>Agent</em></button>
+        <button data-nav-target="skills"><span>技能市场</span><em>扩展</em></button>
+      </div>
+      <div class="palette-foot"><span>↑↓ 选择</span><span>↵ 打开</span><span>esc 关闭</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

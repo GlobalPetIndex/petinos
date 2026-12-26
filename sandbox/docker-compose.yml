@@ -1,0 +1,24 @@
+name: petinos-sandbox
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: petinos-sandbox-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-petinos}
+      POSTGRES_USER: ${POSTGRES_USER:-petinos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-petinos} -d ${POSTGRES_DB:-petinos}"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  pgdata:

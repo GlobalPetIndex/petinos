@@ -1,0 +1,51 @@
+{
+  "name": "petinos-desktop",
+  "version": "0.9.0",
+  "private": true,
+  "description": "PetInOS desktop shell (Electron)",
+  "main": "main.js",
+  "author": "PetInOS contributors",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "bash build-mac.sh",
+    "dist:win": "bash build-win.sh",
+    "dist": "bash build-all.sh"
+  },
+  "devDependencies": {
+    "electron": "44.4.3"
+  },
+  "build": {
+    "appId": "ai.petin.os",
+    "productName": "PetInOS",
+    "directories": {
+      "output": "../dist-electron",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/**"
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.business",
+      "icon": "build/icon.icns",
+      "artifactName": "PetInOS-${version}-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "zip"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "PetInOS-${version}-win-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "PetInOS ${version}"
+    },
+    "publish": null
+  }
+}

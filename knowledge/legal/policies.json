@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "updated": "2026-11-06",
+  "source": "从 docs/FOREIGN-TRADE-AGENT.md 测试矩阵 + 外贸手册 playbook 提炼。法务 Agent 通过 policy_search 检索，结论以目的国法规/实验室/认证机构为准。",
+  "policies": [
+    {
+      "id": "eu-ce",
+      "market": "EU",
+      "category": "全部",
+      "title": "CE 符合性（不是一张证书）",
+      "standard": "CE DoC",
+      "summary": "CE 是制造商符合性声明（DoC）+ 适用指令/标准的技术文件与测试证据。对外用「CE compliant / CE marking」，不承诺「CE certificate」。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.4",
+      "tags": ["欧盟", "CE", "符合性"]
+    },
+    {
+      "id": "eu-en71",
+      "market": "EU",
+      "category": "毛绒/玩具",
+      "title": "EN71 玩具安全",
+      "standard": "EN71-1/2/3",
+      "summary": "物理机械(EN71-1)、易燃(EN71-2)、特定元素迁移(EN71-3)。毛绒/面料类必过。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.2",
+      "tags": ["欧盟", "EN71", "玩具", "毛绒"]
+    },
+    {
+      "id": "eu-reach",
+      "market": "EU",
+      "category": "全部",
+      "title": "REACH SVHC 与邻苯",
+      "standard": "REACH SVHC",
+      "summary": "高关注物质清单、邻苯二甲酸酯、偶氮、致癌染料、SCCP、有机锡、PCP/DMFu 等限制。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.2",
+      "tags": ["欧盟", "REACH", "化学"]
+    },
+    {
+      "id": "uk-bs5852",
+      "market": "UK",
+      "category": "窝垫/纺织",
+      "title": "BS5852 阻燃",
+      "standard": "BS5852",
+      "summary": "英国纺织品类（窝垫/软垫）必过阻燃测试。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.2",
+      "tags": ["英国", "BS5852", "纺织", "阻燃"]
+    },
+    {
+      "id": "eu-en71-12",
+      "market": "EU",
+      "category": "胶类/乳胶",
+      "title": "EN71-12 亚硝胺",
+      "standard": "EN71-12",
+      "summary": "乳胶/胶类需额外过 EN71-12 亚硝胺，乳胶类很难过。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.2",
+      "tags": ["欧盟", "EN71-12", "乳胶", "亚硝胺"]
+    },
+    {
+      "id": "eu-en717",
+      "market": "EU",
+      "category": "木制品/猫爬架",
+      "title": "EN717-1 甲醛",
+      "standard": "EN717-1",
+      "summary": "木制品（猫爬架/猫台）需 EN717-1 甲醛释放；另有猫抓 100 次/500g、10° 倾斜/1.5 倍载重不翻倒等物理要求。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.2",
+      "tags": ["欧盟", "EN717-1", "甲醛", "猫爬架"]
+    },
+    {
+      "id": "us-cpsia",
+      "market": "US",
+      "category": "儿童/宠物玩具",
+      "title": "CPSIA 铅/邻苯",
+      "standard": "CPSIA",
+      "summary": "美国消费品安全改进法：铅、邻苯二甲酸酯限量，儿童产品需 CPC 证书。",
+      "source": "外贸手册 playbook",
+      "tags": ["美国", "CPSIA", "铅", "邻苯"]
+    },
+    {
+      "id": "us-astm-f963",
+      "market": "US",
+      "category": "玩具",
+      "title": "ASTM F963 玩具安全",
+      "standard": "ASTM F963",
+      "summary": "美国玩具安全标准：机械物理、易燃、化学。",
+      "source": "外贸手册 playbook",
+      "tags": ["美国", "ASTM F963", "玩具"]
+    },
+    {
+      "id": "eu-rohs-emc",
+      "market": "EU",
+      "category": "电子",
+      "title": "ROHS + EMC",
+      "standard": "ROHS / EMC",
+      "summary": "电子类需 ROHS（有害物质）、EMC（电磁兼容）、电池指令、跌落、SDS、EN60825（激光）等。",
+      "source": "FOREIGN-TRADE-AGENT.md §3.2",
+      "tags": ["欧盟", "ROHS", "EMC", "电子"]
+    },
+    {
+      "id": "factory-bsci",
+      "market": "全球",
+      "category": "验厂",
+      "title": "BSCI 社会责任验厂",
+      "standard": "BSCI",
+      "summary": "A/B 约 2 年，C/D 约 1 年，E 不可接受；公司常见 C 客户通常接受；报告地址须与实际生产/验货地址一致。",
+      "source": "FOREIGN-TRADE-AGENT.md §4.2",
+      "tags": ["验厂", "BSCI", "社会责任"]
+    },
+    {
+      "id": "factory-sedex",
+      "market": "全球",
+      "category": "验厂",
+      "title": "Sedex 社会责任",
+      "standard": "Sedex",
+      "summary": "黑/红/橙/绿评级；橙色通常可合作。",
+      "source": "FOREIGN-TRADE-AGENT.md §4.2",
+      "tags": ["验厂", "Sedex"]
+    }
+  ]
+}

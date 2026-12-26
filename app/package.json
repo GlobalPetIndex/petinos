@@ -1,0 +1,9 @@
+{
+  "name": "petinos-sandbox-api",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "PetInOS sandbox BFF: read-only PetIn core + PetInOS extension tables",
+  "scripts": { "start": "node server.mjs", "audit:open-source": "node ../scripts/open-source-audit.mjs" },
+  "dependencies": { "pg": "^8.16.0" }
+}

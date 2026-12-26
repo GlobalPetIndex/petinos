@@ -1,0 +1,13 @@
+DROP VIEW IF EXISTS petinos.v_compliance_expiry;
+ALTER TABLE petin_core.quotes DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petin_core.orders DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.approvals DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.risk_alerts DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.events DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.quote_versions DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.evidence DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.compliance_products DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.test_requirements DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.test_reports DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.factory_audits DROP COLUMN IF EXISTS tenant_id;
+ALTER TABLE petinos.compliance_reminders DROP COLUMN IF EXISTS tenant_id;
