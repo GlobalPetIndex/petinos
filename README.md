@@ -27,7 +27,7 @@ Open `http://127.0.0.1:7081`. Migrations create the demo tenant and local admin.
 ## Prebuilt desktop app
 
 Download the signed macOS arm64 `.dmg` from the
-[GitHub Releases](https://github.com/scottWilsen/petinos/releases) page (or
+[GitHub Releases](https://github.com/GlobalPetIndex/petinos/releases) page (or
 [petin.ai/download](https://petin.ai/download)). The desktop bundle ships its
 own embedded PostgreSQL and sidecar — no Node.js or PostgreSQL install needed.
 macOS arm64 only; first launch of the unsigned/notarization-pending build may
