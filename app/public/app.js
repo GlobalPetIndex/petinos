@@ -3707,7 +3707,7 @@ async function showQuotes() {
   const high = S.risks.filter(r => r.status === 'open' && r.severity === 'high').length;
   $('#view').innerHTML = `<div class="page">
     <div class="page-head">
-      <div><h1>报价</h1><p>确定性计价 + 版本 + 审批。当前是 mock 核心，所有写操作走模拟 PetIn API。</p></div>
+      <div><h1>报价</h1><p>确定性计价 + 版本 + 审批。金额、版本与审批全程留痕，客户可在确认门户直接回复。</p></div>
       <div class="actions">${S.role==='admin'?'<button class="btn" data-action="mail-settings">邮件设置</button>':''}<button class="btn" data-action="refresh">刷新</button><button class="btn primary" data-action="new-quote">新建报价</button></div>
     </div>
     <div class="kpis">
